@@ -938,7 +938,7 @@
 let wrongList = null;           // null = толық тест, массив = қателермен жұмыс
 const LIMIT = 20 * 60;          // уақыт (секунд), қаласаңыз өзгертіңіз
     let paused = false;
-const startView = $("startView");
+const startView = document.getElementById("startView");
 let seconds = LIMIT, timerId = null;
 let best = {};
 try { best = JSON.parse(localStorage.getItem("kt_best") || "{}"); } catch (e) {}
