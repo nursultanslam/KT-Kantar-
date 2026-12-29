@@ -301,11 +301,15 @@
         <p>Тест аяқталған соң қорытынды мен талдау шығады</p>
       </div>
       <div class="top-controls">
-        <select id="variantSelect" aria-label="Нұсқаны таңдау"></select>
+    <button class="btn btn-ghost" id="variantsBtn" type="button">Нұсқалар ▦</button>
         <button class="btn btn-ghost" id="finishTopBtn" type="button">Тестті аяқтау</button>
         <button class="btn btn-ghost" id="resetBtn" type="button">Қайта бастау</button>
       </div>
     </header>
+    <section id="variantPanel" class="card hidden" style="margin-top:16px">
+  <strong>Нұсқаны таңдаңыз</strong>
+  <div id="variantGrid" class="variant-grid"></div>
+</section>
 
     <div class="grid">
       <main class="card">
@@ -336,6 +340,7 @@
             <div id="percentText" class="muted"></div>
             <div style="margin-top:12px; display:flex; gap:10px; flex-wrap:wrap;">
               <button class="btn" id="backToTestBtn" type="button">Қайта тапсыру</button>
+              <button class="btn btn-secondary" id="retryWrongBtn" type="button">Қателермен жұмыс</button>
               <button class="btn btn-secondary" id="jumpFirstWrongBtn" type="button">Талдауға өту</button>
             </div>
           </div>
@@ -920,211 +925,211 @@
       ]
     }
 ];
-    let currentVariantIdx = 0;
-    let currentQuestionIdx = 0;
-    let answers = {};
-    let submitted = false;
-    let seconds = 0;
-    let timerId = null;
+  let currentVariantIdx = 0, currentQuestionIdx = 0, answers = {}, submitted = false;
+let wrongList = null;           // null = толық тест, массив = қателермен жұмыс
+const LIMIT = 20 * 60;          // уақыт (секунд), қаласаңыз өзгертіңіз
+let seconds = LIMIT, timerId = null;
+let best = {};
+try { best = JSON.parse(localStorage.getItem("kt_best") || "{}"); } catch (e) {}
 
-    const variantSelect = document.getElementById("variantSelect");
-    const quizView = document.getElementById("quizView");
-    const resultView = document.getElementById("resultView");
-    const qCounter = document.getElementById("qCounter");
-    const answeredCounter = document.getElementById("answeredCounter");
-    const timerText = document.getElementById("timerText");
-    const contextBox = document.getElementById("contextBox");
-    const questionText = document.getElementById("questionText");
-    const optionsList = document.getElementById("optionsList");
-    const navGrid = document.getElementById("navGrid");
-    const modeBadge = document.getElementById("modeBadge");
+const $ = (id) => document.getElementById(id);
+const quizView = $("quizView"), resultView = $("resultView");
+const qCounter = $("qCounter"), answeredCounter = $("answeredCounter"), timerText = $("timerText");
+const contextBox = $("contextBox"), questionText = $("questionText"), optionsList = $("optionsList");
+const navGrid = $("navGrid"), modeBadge = $("modeBadge");
+const variantPanel = $("variantPanel"), variantGrid = $("variantGrid");
 
-    function startTimer() {
-      clearInterval(timerId);
-      timerId = setInterval(() => {
-        if (submitted) return;
-        seconds++;
-        const m = String(Math.floor(seconds / 60)).padStart(2, "0");
-        const s = String(seconds % 60).padStart(2, "0");
-        timerText.textContent = `Уақыт: ${m}:${s}`;
-      }, 1000);
-    }
+const currentVariant = () => VARIANTS[currentVariantIdx];
+const getQs = () => wrongList || currentVariant().questions;
+const fmt = (s) => String(Math.floor(s / 60)).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0");
 
-    function initVariants() {
-      variantSelect.innerHTML = "";
-      VARIANTS.forEach((v, idx) => {
-        const opt = document.createElement("option");
-        opt.value = idx;
-        opt.textContent = v.title;
-        variantSelect.appendChild(opt);
-      });
-    }
+function paintTimer() {
+  timerText.textContent = "Қалған уақыт: " + fmt(seconds);
+  timerText.classList.toggle("timer-low", seconds <= 120);
+}
 
-    function currentVariant() {
-      return VARIANTS[currentVariantIdx];
-    }
+function startTimer() {
+  clearInterval(timerId);
+  if (wrongList) {
+    timerText.textContent = "Уақыт шектелмеген";
+    timerText.classList.remove("timer-low");
+    return;
+  }
+  seconds = LIMIT;
+  paintTimer();
+  timerId = setInterval(() => {
+    if (submitted) return;
+    seconds--;
+    paintTimer();
+    if (seconds <= 0) finishTest(true);
+  }, 1000);
+}
 
-    function renderQuestion() {
-      const v = currentVariant();
-      const q = v.questions[currentQuestionIdx];
-
-      qCounter.textContent = `Сұрақ ${currentQuestionIdx + 1} / ${v.questions.length}`;
-      const ansCount = Object.keys(answers).length;
-      answeredCounter.textContent = `Белгіленді: ${ansCount} / ${v.questions.length}`;
-
-      if (q.context) {
-        contextBox.textContent = q.context;
-        contextBox.classList.remove("hidden");
-      } else {
-        contextBox.classList.add("hidden");
-      }
-
-      questionText.textContent = `${q.n}. ${q.q}`;
-      optionsList.innerHTML = "";
-
-      ["A", "B", "C", "D"].forEach((key) => {
-        if (!q.options[key]) return;
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "option";
-        if (answers[q.n] === key) btn.classList.add("selected");
-
-        btn.innerHTML = `<span class="opt-key">${key}</span><span>${q.options[key]}</span>`;
-        btn.addEventListener("click", () => {
-          if (submitted) return;
-          answers[q.n] = key;
-          renderQuestion();
-          renderNav();
-        });
-        optionsList.appendChild(btn);
-      });
-
-      document.getElementById("prevBtn").disabled = currentQuestionIdx === 0;
-      document.getElementById("nextBtn").disabled = currentQuestionIdx === v.questions.length - 1;
-    }
-
-    function renderNav() {
-      const v = currentVariant();
-      navGrid.innerHTML = "";
-      v.questions.forEach((q, idx) => {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "nav-btn";
-        btn.textContent = q.n;
-        if (idx === currentQuestionIdx && !submitted) btn.classList.add("current");
-        if (answers[q.n]) btn.classList.add("answered");
-
-        if (submitted) {
-          btn.classList.remove("answered", "current");
-          if (answers[q.n] === q.ans) btn.classList.add("ok");
-          else btn.classList.add("bad");
-        }
-
-        btn.addEventListener("click", () => {
-          currentQuestionIdx = idx;
-          if (submitted) {
-            quizView.classList.remove("hidden");
-            resultView.classList.add("hidden");
-          }
-          renderQuestion();
-          renderNav();
-        });
-        navGrid.appendChild(btn);
-      });
-    }
-
-    function finishTest() {
-      const v = currentVariant();
-      const total = v.questions.length;
-      const answeredCount = Object.keys(answers).length;
-
-      if (answeredCount < total) {
-        const left = total - answeredCount;
-        const ok = confirm(`Әлі ${left} сұрақ белгіленбеген. Тестті аяқтап, нәтижені көресің бе?`);
-        if (!ok) return;
-      }
-
-      submitted = true;
-      clearInterval(timerId);
-      modeBadge.textContent = "Талдау режимі";
-
-      let score = 0;
-      const reviewList = document.getElementById("reviewList");
-      reviewList.innerHTML = "";
-
-      v.questions.forEach((q) => {
-        const userAns = answers[q.n] || "Белгіленбеген";
-        const isCorrect = answers[q.n] === q.ans;
-        if (isCorrect) score++;
-
-        const div = document.createElement("div");
-        div.className = `review-item ${isCorrect ? "ok" : "bad"}`;
-        div.innerHTML = `
-          <div style="display:flex; justify-content:space-between; gap:8px; align-items:center;">
-            <strong>${q.n}-сұрақ</strong>
-            <span class="badge ${isCorrect ? "ok" : "bad"}">${isCorrect ? "Дұрыс (+1)" : "Қате (0)"}</span>
-          </div>
-          <p style="margin:8px 0;">${q.q.replace(/\n/g, "<br>")}</p>
-          <div class="muted">Сенің жауабың: <strong>${userAns}</strong>${userAns !== "Белгіленбеген" && q.options[userAns] ? ` — ${q.options[userAns]}` : ""}</div>
-          <div style="color:#065f46; font-size:13.5px; margin-top:4px;">Дұрыс жауап: <strong>${q.ans}</strong> — ${q.options[q.ans]}</div>
-        `;
-        reviewList.appendChild(div);
-      });
-
-      document.getElementById("resultVariantLabel").textContent = v.title;
-      document.getElementById("scoreText").textContent = `${score} / ${total}`;
-      document.getElementById("percentText").textContent = `Нәтиже: ${Math.round((score / total) * 100)}%`;
-
-      quizView.classList.add("hidden");
-      resultView.classList.remove("hidden");
-      renderNav();
-    }
-
-    function resetTest() {
-      answers = {};
-      submitted = false;
-      currentQuestionIdx = 0;
-      seconds = 0;
-      modeBadge.textContent = "Емтихан режимі";
-      timerText.textContent = "Уақыт: 00:00";
-      resultView.classList.add("hidden");
-      quizView.classList.remove("hidden");
-      startTimer();
-      renderQuestion();
-      renderNav();
-    }
-
-    document.getElementById("prevBtn").addEventListener("click", () => {
-      if (currentQuestionIdx > 0) {
-        currentQuestionIdx--;
-        renderQuestion();
-        renderNav();
-      }
-    });
-
-    document.getElementById("nextBtn").addEventListener("click", () => {
-      if (currentQuestionIdx < currentVariant().questions.length - 1) {
-        currentQuestionIdx++;
-        renderQuestion();
-        renderNav();
-      }
-    });
-
-    document.getElementById("finishBtn").addEventListener("click", finishTest);
-    document.getElementById("finishTopBtn").addEventListener("click", finishTest);
-    document.getElementById("resetBtn").addEventListener("click", resetTest);
-    document.getElementById("backToTestBtn").addEventListener("click", resetTest);
-    document.getElementById("jumpFirstWrongBtn").addEventListener("click", () => {
-      document.getElementById("reviewList").scrollIntoView({ behavior: "smooth" });
-    });
-
-    variantSelect.addEventListener("change", (e) => {
-      currentVariantIdx = Number(e.target.value);
+function renderVariantGrid() {
+  variantGrid.innerHTML = "";
+  for (let n = 1; n <= 35; n++) {
+    const idx = VARIANTS.findIndex((v) => v.id === n);
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "variant-btn";
+    b.innerHTML = n + (best[n] != null ? `<small>${best[n]}/20</small>` : "");
+    if (idx < 0) b.disabled = true;
+    if (best[n] != null) b.classList.add("done");
+    if (idx === currentVariantIdx) b.classList.add("active");
+    b.addEventListener("click", () => {
+      currentVariantIdx = idx;
+      variantPanel.classList.add("hidden");
       resetTest();
     });
+    variantGrid.appendChild(b);
+  }
+}
 
-    initVariants();
-    resetTest();
+function renderQuestion() {
+  const qs = getQs();
+  const q = qs[currentQuestionIdx];
+  qCounter.textContent = `${currentVariant().id}-нұсқа · Сұрақ ${currentQuestionIdx + 1} / ${qs.length}`;
+  answeredCounter.textContent = `Белгіленді: ${Object.keys(answers).length} / ${qs.length}`;
+
+  if (q.context) { contextBox.textContent = q.context; contextBox.classList.remove("hidden"); }
+  else contextBox.classList.add("hidden");
+
+  questionText.textContent = `${q.n}. ${q.q}`;
+  optionsList.innerHTML = "";
+  ["A", "B", "C", "D"].forEach((key) => {
+    if (!q.options[key]) return;
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "option";
+    if (answers[q.n] === key) btn.classList.add("selected");
+    btn.innerHTML = `<span class="opt-key">${key}</span><span>${q.options[key]}</span>`;
+    btn.addEventListener("click", () => {
+      if (submitted) return;
+      answers[q.n] = key;
+      renderQuestion();
+      renderNav();
+    });
+    optionsList.appendChild(btn);
+  });
+  $("prevBtn").disabled = currentQuestionIdx === 0;
+  $("nextBtn").disabled = currentQuestionIdx === qs.length - 1;
+}
+
+function renderNav() {
+  navGrid.innerHTML = "";
+  getQs().forEach((q, idx) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "nav-btn";
+    btn.textContent = q.n;
+    if (submitted) btn.classList.add(answers[q.n] === q.ans ? "ok" : "bad");
+    else {
+      if (answers[q.n]) btn.classList.add("answered");
+      if (idx === currentQuestionIdx) btn.classList.add("current");
+    }
+    btn.addEventListener("click", () => {
+      currentQuestionIdx = idx;
+      if (submitted) { quizView.classList.remove("hidden"); resultView.classList.add("hidden"); }
+      renderQuestion();
+      renderNav();
+    });
+    navGrid.appendChild(btn);
+  });
+}
+
+function scoreMessage(score, total) {
+  const p = score / total;
+  if (p >= 0.9) return "Тамаша нәтиже!";
+  if (p >= 0.6) return "Жақсы, тағы біраз жаттығу керек.";
+  return "Тақырыптарды қайталап, қайта тапсырып көр.";
+}
+
+function finishTest(auto) {
+  const qs = getQs(), total = qs.length;
+  const answeredCount = Object.keys(answers).length;
+  if (auto !== true && answeredCount < total) {
+    const ok = confirm(`Әлі ${total - answeredCount} сұрақ белгіленбеген. Тестті аяқтап, нәтижені көресің бе?`);
+    if (!ok) return;
+  }
+  submitted = true;
+  clearInterval(timerId);
+  modeBadge.textContent = "Талдау режимі";
+
+  let score = 0;
+  const reviewList = $("reviewList");
+  reviewList.innerHTML = "";
+  qs.forEach((q) => {
+    const userAns = answers[q.n] || "Белгіленбеген";
+    const isCorrect = answers[q.n] === q.ans;
+    if (isCorrect) score++;
+    const div = document.createElement("div");
+    div.className = `review-item ${isCorrect ? "ok" : "bad"}`;
+    div.innerHTML = `
+      <div style="display:flex; justify-content:space-between; gap:8px; align-items:center;">
+        <strong>${q.n}-сұрақ</strong>
+        <span class="badge ${isCorrect ? "ok" : "bad"}">${isCorrect ? "Дұрыс (+1)" : "Қате (0)"}</span>
+      </div>
+      <p style="margin:8px 0;">${q.q.replace(/\n/g, "<br>")}</p>
+      <div class="muted">Сенің жауабың: <strong>${userAns}</strong>${q.options[userAns] ? ` — ${q.options[userAns]}` : ""}</div>
+      <div style="color:#065f46; font-size:13.5px; margin-top:4px;">Дұрыс жауап: <strong>${q.ans}</strong> — ${q.options[q.ans]}</div>`;
+    reviewList.appendChild(div);
+  });
+
+  if (!wrongList) {
+    const id = currentVariant().id;
+    if (best[id] == null || score > best[id]) {
+      best[id] = score;
+      try { localStorage.setItem("kt_best", JSON.stringify(best)); } catch (e) {}
+    }
+  }
+
+  const wrongCount = total - score;
+  $("resultVariantLabel").textContent = currentVariant().title + (wrongList ? " · қателермен жұмыс" : "");
+  $("scoreText").textContent = `${score} / ${total}`;
+  $("percentText").textContent = `${Math.round((score / total) * 100)}% · ${scoreMessage(score, total)}`;
+  const rb = $("retryWrongBtn");
+  rb.textContent = `Қателермен жұмыс (${wrongCount})`;
+  rb.classList.toggle("hidden", wrongCount === 0);
+
+  quizView.classList.add("hidden");
+  resultView.classList.remove("hidden");
+  renderNav();
+  scrollTo(0, 0);
+}
+
+function begin() {
+  answers = {};
+  submitted = false;
+  currentQuestionIdx = 0;
+  modeBadge.textContent = wrongList ? "Қателермен жұмыс" : "Емтихан режимі";
+  resultView.classList.add("hidden");
+  quizView.classList.remove("hidden");
+  startTimer();
+  renderQuestion();
+  renderNav();
+}
+
+function resetTest() { wrongList = null; begin(); }
+
+$("prevBtn").addEventListener("click", () => { if (currentQuestionIdx > 0) { currentQuestionIdx--; renderQuestion(); renderNav(); } });
+$("nextBtn").addEventListener("click", () => { if (currentQuestionIdx < getQs().length - 1) { currentQuestionIdx++; renderQuestion(); renderNav(); } });
+$("finishBtn").addEventListener("click", finishTest);
+$("finishTopBtn").addEventListener("click", finishTest);
+$("resetBtn").addEventListener("click", resetTest);
+$("backToTestBtn").addEventListener("click", resetTest);
+$("jumpFirstWrongBtn").addEventListener("click", () => $("reviewList").scrollIntoView({ behavior: "smooth" }));
+$("retryWrongBtn").addEventListener("click", () => {
+  const w = getQs().filter((q) => answers[q.n] !== q.ans);
+  if (!w.length) return;
+  wrongList = w;
+  begin();
+});
+$("variantsBtn").addEventListener("click", () => {
+  renderVariantGrid();
+  variantPanel.classList.toggle("hidden");
+});
+
+resetTest();
   </script>
 </body>
 </html>
