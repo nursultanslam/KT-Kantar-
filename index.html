@@ -313,11 +313,20 @@
 
     <div class="grid">
       <main class="card">
+       <section id="startView" class="hidden">
+  <div class="summary-banner" style="text-align:center">
+    <div class="muted" id="startVariantLabel"></div>
+    <div class="score-big" id="startInfo"></div>
+    <p class="muted">«Бастау» басқанда таймер іске қосылады.</p>
+    <button class="btn" id="startBtn" type="button">Тестті бастау</button>
+  </div>
+</section>
         <div id="quizView">
           <div class="meta-bar">
             <span id="qCounter">Сұрақ 1 / 20</span>
             <span id="answeredCounter">Белгіленді: 0 / 20</span>
             <span id="timerText">Уақыт: 00:00</span>
+            <button class="btn btn-secondary" id="pauseBtn" type="button" style="padding:4px 12px">⏸ Үзіліс</button>
           </div>
 
           <div id="contextBox" class="context-box hidden"></div>
@@ -928,6 +937,8 @@
   let currentVariantIdx = 0, currentQuestionIdx = 0, answers = {}, submitted = false;
 let wrongList = null;           // null = толық тест, массив = қателермен жұмыс
 const LIMIT = 20 * 60;          // уақыт (секунд), қаласаңыз өзгертіңіз
+    let paused = false;
+const startView = $("startView");
 let seconds = LIMIT, timerId = null;
 let best = {};
 try { best = JSON.parse(localStorage.getItem("kt_best") || "{}"); } catch (e) {}
@@ -948,14 +959,14 @@ function paintTimer() {
   timerText.classList.toggle("timer-low", seconds <= 120);
 }
 
-function startTimer() {
+ffunction startTimer(resume) {
   clearInterval(timerId);
   if (wrongList) {
     timerText.textContent = "Уақыт шектелмеген";
     timerText.classList.remove("timer-low");
     return;
   }
-  seconds = LIMIT;
+  if (!resume) seconds = LIMIT;
   paintTimer();
   timerId = setInterval(() => {
     if (submitted) return;
@@ -1045,6 +1056,7 @@ function scoreMessage(score, total) {
 }
 
 function finishTest(auto) {
+    if (!startView.classList.contains("hidden")) return;
   const qs = getQs(), total = qs.length;
   const answeredCount = Object.keys(answers).length;
   if (auto !== true && answeredCount < total) {
@@ -1100,11 +1112,19 @@ function finishTest(auto) {
 function begin() {
   answers = {};
   submitted = false;
+  paused = false;
   currentQuestionIdx = 0;
+  clearInterval(timerId);
+  seconds = LIMIT;
   modeBadge.textContent = wrongList ? "Қателермен жұмыс" : "Емтихан режимі";
   resultView.classList.add("hidden");
-  quizView.classList.remove("hidden");
-  startTimer();
+  quizView.classList.add("hidden");
+  startView.classList.remove("hidden");
+  $("startVariantLabel").textContent = currentVariant().title + (wrongList ? " · қателермен жұмыс" : "");
+  $("startInfo").textContent = getQs().length + " сұрақ · " + (wrongList ? "уақыт шектелмеген" : "20 минут");
+  $("startBtn").textContent = "Тестті бастау";
+  if (wrongList) timerText.textContent = "Уақыт шектелмеген";
+  else paintTimer();
   renderQuestion();
   renderNav();
 }
@@ -1128,7 +1148,24 @@ $("variantsBtn").addEventListener("click", () => {
   renderVariantGrid();
   variantPanel.classList.toggle("hidden");
 });
+$("startBtn").addEventListener("click", () => {
+  startView.classList.add("hidden");
+  quizView.classList.remove("hidden");
+  startTimer(paused);
+  paused = false;
+});
 
+$("pauseBtn").addEventListener("click", () => {
+  if (submitted) return;
+  clearInterval(timerId);
+  paused = true;
+  quizView.classList.add("hidden");
+  startView.classList.remove("hidden");
+  $("startVariantLabel").textContent = "Үзіліс";
+  $("startInfo").textContent = wrongList ? "" : "Қалған уақыт: " + fmt(seconds);
+  $("startBtn").textContent = "Жалғастыру";
+});
+    
 resetTest();
   </script>
 </body>
