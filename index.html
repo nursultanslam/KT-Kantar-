@@ -959,7 +959,7 @@ function paintTimer() {
   timerText.classList.toggle("timer-low", seconds <= 120);
 }
 
-ffunction startTimer(resume) {
+function startTimer(resume) {
   clearInterval(timerId);
   if (wrongList) {
     timerText.textContent = "Уақыт шектелмеген";
