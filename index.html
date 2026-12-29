@@ -279,6 +279,18 @@
 
     .muted { color: var(--muted); font-size: 13.5px; }
     .hidden { display: none; }
+    #quizView .meta-bar{position:sticky;top:0;z-index:5;background:var(--card);padding:10px 0;margin-top:-10px}
+#timerText{background:var(--primary);color:#fff;border-radius:999px;padding:2px 12px;font-variant-numeric:tabular-nums}
+#timerText.timer-low{background:var(--bad-border);animation:pulse 1s infinite}
+@keyframes pulse{50%{opacity:.6}}
+.option:active{transform:scale(.98)}
+.variant-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:12px}
+@media(min-width:600px){.variant-grid{grid-template-columns:repeat(7,1fr)}}
+.variant-btn{height:54px;border-radius:12px;border:1.5px solid var(--border);background:#fff;font-weight:800;font-size:17px;color:var(--text)}
+.variant-btn small{display:block;font-size:11px;font-weight:600;color:var(--ok-text)}
+.variant-btn.done{border-color:var(--ok-border);background:var(--ok-bg)}
+.variant-btn.active{outline:2px solid var(--primary);outline-offset:1px}
+.variant-btn:disabled{opacity:.35;cursor:default}
   </style>
 </head>
 <body>
