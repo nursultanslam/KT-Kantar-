@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ҚТ қаңтар дайындық</title>
+  <style>
+    :root {
+      --bg: #f4f6fb;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --ok-bg: #ecfdf5;
+      --ok-border: #10b981;
+      --ok-text: #065f46;
+      --bad-bg: #fef2f2;
+      --bad-border: #ef4444;
+      --bad-text: #991b1b;
+      --shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 18px 14px 48px;
+    }
+
+    header {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+      color: #fff;
+      border-radius: 18px;
+      padding: 20px 22px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: clamp(20px, 3vw, 28px);
+      letter-spacing: -0.02em;
+    }
+
+    header p {
+      margin: 4px 0 0;
+      color: rgba(255, 255, 255, 0.82);
+      font-size: 14px;
+    }
+
+    .top-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    select, button {
+      font: inherit;
+      border-radius: 12px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: 0.15s ease;
+    }
+
+    select {
+      padding: 10px 14px;
+      background: #fff;
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .btn {
+      padding: 10px 16px;
+      font-weight: 600;
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn:hover { background: var(--primary-hover); }
+
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      border-color: rgba(255, 255, 255, 0.25);
+    }
+
+    .btn-ghost:hover { background: rgba(255, 255, 255, 0.24); }
+
+    .btn-secondary {
+      background: #e2e8f0;
+      color: var(--text);
+    }
+
+    .btn-secondary:hover { background: #cbd5e1; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 290px;
+      gap: 16px;
+      margin-top: 16px;
+      align-items: start;
+    }
+
+    @media (max-width: 860px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .meta-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 14px;
+      font-size: 14px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .context-box {
+      background: #f8fafc;
+      border-left: 4px solid var(--primary);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 16px;
+      font-size: 14.5px;
+      color: #1e293b;
+      white-space: pre-line;
+    }
+
+    .question-text {
+      font-size: 17px;
+      font-weight: 600;
+      margin: 0 0 16px;
+      white-space: pre-line;
+    }
+
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .option {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      width: 100%;
+      text-align: left;
+      padding: 13px 15px;
+      background: #fff;
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      color: var(--text);
+      font-size: 15.5px;
+    }
+
+    .option:hover { border-color: #93c5fd; background: #f8fbff; }
+
+    .option.selected {
+      border-color: var(--primary);
+      background: #eff6ff;
+      font-weight: 600;
+    }
+
+    .option.correct-review {
+      border-color: var(--ok-border);
+      background: var(--ok-bg);
+      color: var(--ok-text);
+      font-weight: 600;
+    }
+
+    .option.wrong-review {
+      border-color: var(--bad-border);
+      background: var(--bad-bg);
+      color: var(--bad-text);
+    }
+
+    .opt-key {
+      min-width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: #e2e8f0;
+      font-weight: 700;
+      font-size: 13.5px;
+    }
+
+    .nav-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 20px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    .nav-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+    }
+
+    .nav-btn {
+      height: 40px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #fff;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .nav-btn.answered { background: #dbeafe; border-color: #60a5fa; color: #1e40af; }
+    .nav-btn.current { outline: 2px solid var(--primary); outline-offset: 1px; }
+    .nav-btn.ok { background: var(--ok-bg); border-color: var(--ok-border); color: var(--ok-text); }
+    .nav-btn.bad { background: var(--bad-bg); border-color: var(--bad-border); color: var(--bad-text); }
+
+    .summary-banner {
+      margin-top: 18px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+    }
+
+    .score-big {
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .review-item {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      margin-top: 12px;
+      background: #fff;
+    }
+
+    .review-item.ok { border-left: 5px solid var(--ok-border); }
+    .review-item.bad { border-left: 5px solid var(--bad-border); }
+
+    .badge {
+      display: inline-block;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .badge.ok { background: var(--ok-bg); color: var(--ok-text); }
+    .badge.bad { background: var(--bad-bg); color: var(--bad-text); }
+
+    .muted { color: var(--muted); font-size: 13.5px; }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>ҚТ қаңтар дайындық</h1>
+        <p>Тест біткенше жауап көрсетілмейді — аяқтаған соң қорытынды мен талдау шығады</p>
+      </div>
+      <div class="top-controls">
+        <select id="variantSelect" aria-label="Нұсқаны таңдау"></select>
+        <button class="btn btn-ghost" id="finishTopBtn" type="button">Тестті аяқтау</button>
+        <button class="btn btn-ghost" id="resetBtn" type="button">Қайта бастау</button>
+      </div>
+    </header>
+
+    <div class="grid">
+      <main class="card">
+        <div id="quizView">
+          <div class="meta-bar">
+            <span id="qCounter">Сұрақ 1 / 20</span>
+            <span id="answeredCounter">Белгіленді: 0 / 20</span>
+            <span id="timerText">Уақыт: 00:00</span>
+          </div>
+
+          <div id="contextBox" class="context-box hidden"></div>
+          <div id="questionText" class="question-text"></div>
+          <div id="optionsList" class="options"></div>
+
+          <div class="nav-actions">
+            <button class="btn btn-secondary" id="prevBtn" type="button">← Алдыңғы</button>
+            <div style="display:flex; gap:10px; flex-wrap:wrap;">
+              <button class="btn btn-secondary" id="nextBtn" type="button">Келесі →</button>
+              <button class="btn" id="finishBtn" type="button">Тестті аяқтау</button>
+            </div>
+          </div>
+        </div>
+
+        <section id="resultView" class="hidden">
+          <div class="summary-banner">
+            <div class="muted" id="resultVariantLabel">1-нұсқа</div>
+            <div class="score-big" id="scoreText">0 / 20</div>
+            <div id="percentText" class="muted"></div>
+            <div style="margin-top:12px; display:flex; gap:10px; flex-wrap:wrap;">
+              <button class="btn" id="backToTestBtn" type="button">Қайта тапсыру</button>
+              <button class="btn btn-secondary" id="jumpFirstWrongBtn" type="button">Талдауға өту</button>
+            </div>
+          </div>
+          <div id="reviewList"></div>
+        </section>
+      </main>
+
+      <aside class="card">
+        <div class="meta-bar" style="margin-bottom:10px;">
+          <span>Сұрақтар картасы</span>
+          <span id="modeBadge">Емтихан режимі</span>
+        </div>
+        <div id="navGrid" class="nav-grid"></div>
+        <p class="muted" style="margin-top:14px;">
+          Кейін 2–35 нұсқаларды қосу үшін кодтағы <code>VARIANTS</code> массивіне жаңа нұсқа объектісін қоссаң болғаны.
+        </p>
+      </aside>
+    </div>
+  </div>
+
+  <script>
+    const CONTEXT_11_15 = "КОНТЕКСТ: 19-ҒАСЫРДЫҢ 80–90 ЖЫЛДАРДАҒЫ РЕФОРМАЛАР ЖӘНЕ ҚОНЫСТАНДЫРУ САЯСАТЫ";
+    const CONTEXT_16_20 =
+      "КОНТЕКСТ: Халыққа білім беру ісінің дамуы\n" +
+      "«...Кеңес өкіметі орнауымен бір мезгілде мәдениетті қайта құру шаралары жүзеге асырыла бастады. Елде халыққа білім беру мен ағарту ісін дамытуға баса назар аударылды. 1920–1921 оқу жылында Қазақстанда 2410 мектеп жұмыс істеді, оның көбі бастауыш мектептер. Білім берудің дамуына арнайы және тиісті оқыту мекемелерінің аздығы, оқулық пен оқытушылардың тапшылығы кедергі келтірді. Қазақ тілінде оқулықтар жазылды. 1928 жылдың соңына қарай қазақ мектептері үшін 30-дан астам оқулық жарық көрді. 1924 жылы А.Байтұрсынұлы араб әрпінің негізінде жасалған қазақ әліпбиін жетілдірді. 1929 жылы араб жазуы бойынша енген жаңалықтардың бәрі латын әліпбиіне көшумен тоқтап қалды. 20-жылдардың ортасында орталық және жергілікті билік органдары қыз балаларды оқытуға көңіл бөле бастады. Қыздарға арналған мектептер Шымкентте, Түркістанда, Алматыда және Ордада ашылды...»";
+
+    const VARIANTS = [
+      {
+        id: 1,
+        title: "1-нұсқа (2026)",
+        questions: [
+          {
+            n: 1,
+            q: "XIX ғасырдың 20-жылдарындағы патша реформаларына қатысты оқиғалардың хронологиялық реттілігін анықтаңыз:\n1. Аягөз округі құрылды;\n2. «Сібір қазақтары туралы Жарғы» қабылданды;\n3. «Орынбор қазақтар туралы Жарғы» қабылданды;\n4. Ақмола округі құрылды.",
+            options: { A: "4.1.2.3", B: "3.2.4.1", C: "1.2.3.4", D: "2.3.1.4" },
+            ans: "D"
+          },
+          {
+            n: 2,
+            q: "Түргеш мемлекетіне шығыстан қауіп төндірген мемлекет:",
+            options: { A: "Хазар қағанаты", B: "Шығыс Түрік қағанаты", C: "Ұйғыр қағанаты", D: "Қарлұқ қағанаты" },
+            ans: "B"
+          },
+          {
+            n: 3,
+            q: "Қазақ хандарын соларға қатысты дұрыс дәйектермен сәйкестендіріңіз:\n1. Қасым; 2. Хақназар; 3. Тәуекел; 4. Есім.\nА. Аласапыран жылдары билік үшін күреске қатысуға тым жас болды;\nӘ. Шайбанидың інісі Махмұт сұлтанды отбасымен бірге тұтқынға түсірді;\nБ. Шыңғыс хан ұрпақтарының саяси құқықтарын шектеп, тайпалар мен ру көсемдерінің құқықтарын кеңейтті;\nВ. Ұлдарының бірін қарақалпақ руларының, ал інісін қалмақтардың басқарушысы етіп қойды.",
+            options: { A: "1-А,2-Б,3-Ә,4-В", B: "1-Б,2-В,3-А,4-Ә", C: "1-А,2-Б,3-В,4-Ә", D: "1-Ә,2-А,3-В,4-Б" },
+            ans: "D"
+          },
+          {
+            n: 4,
+            q: "Қазіргі кезеңде «Орталық Азияға» кіретін елдердің бірі:",
+            options: { A: "Корея", B: "Шығыс Қытай", C: "Өзбекстан", D: "Түркия" },
+            ans: "C"
+          },
+          {
+            n: 5,
+            q: "Дұрыс дәйектерді анықтаңыз:\nІ. Сібір казактарының әскери штабы Орынбор қаласында орналасты;\nІІ. XVI ғасырда Жайық казактары қауымдастығы пайда болды;\nІІІ. XIX ғасырда Жетісу казактары Сібір казактарынан жасақталды;\nІV. XVII ғасырда Астрахан казактарынан Дон казактары бөлініп шықты.",
+            options: { A: "І,ІІ", B: "ІІ,ІV", C: "ІІІ,ІV", D: "ІІ,ІІІ" },
+            ans: "D"
+          },
+          {
+            n: 6,
+            q: "1947 жылы карточкалық жүйе жойылып, енгізілген реформа:",
+            options: { A: "салық", B: "әкімшілік", C: "сауда", D: "ақша" },
+            ans: "D"
+          },
+          {
+            n: 7,
+            q: "Орта ғасырларда малшылар төлеген салық:",
+            options: { A: "баж", B: "құшыр", C: "зекет", D: "харадж" },
+            ans: "C"
+          },
+          {
+            n: 8,
+            q: "1909 жылы 4 миллион пұт тұз өндірілген солтүстік-шығыс Қазақстандағы кәсіпшілік:",
+            options: { A: "Басқұншақ", B: "Елтай", C: "Коряков", D: "Ембі" },
+            ans: "C"
+          },
+          {
+            n: 9,
+            q: "Тұңғыш қазақ кәсіби театрының тарихына байланысты дұрыс дәйектерді анықтаңыз:\nІ. Тұңғыш қазақ театры алғаш рет Қызылордада ашылды;\nІІ. Театрдың алғашқы басшысы Ә. Қашаубаев болды;\nІІІ. Театр сахнасында қойылған алғашқы қойылымы «Еңлік-Кебек» пьесасы;\nІV. Театр сахнасында қойылған алғашқы қойылымы «Абай» пьесасы.",
+            options: { A: "І,ІІ", B: "ІІ,ІV", C: "ІІІ,ІV", D: "І,ІІІ" },
+            ans: "D"
+          },
+          {
+            n: 10,
+            q: "Саяси қайраткерлерді олардың атқарған қызметімен сәйкестендіріңіз:\n1. С. Меңдешев; 2. В. Радус-Зенькович; 3. С. Пестковский.\nА) Қазақ АҚСР ХКК-нің төрағасы;\nӘ) Қазақ АҚСР ОАК-нің төрағасы;\nБ) Қырғыз (Қазақ) революциялық комитетінің төрағасы.",
+            options: { A: "1-Б; 2-А; 3-Ә", B: "1-А; 2-Ә; 3-Б", C: "1-Ә; 2-А; 3-Б", D: "1-Б; 2-Ә; 3-A" },
+            ans: "C"
+          },
+          {
+            n: 11,
+            context: CONTEXT_11_15,
+            q: "XVIII–XIX ғасырлардағы патша үкіметінің әкімшілік реформалары мен жарғыларының қабылдану реттілігін анықтаңыз:\n1. Кіші жүзде хандық биліктің жойылып, Шекаралық комиссияның құрылуы;\n2. «Орынбор қырғыздары туралы жарғының» қабылдануы;\n3. Далалық облыстарды басқару туралы «Жаңа ережеге» сәйкес Қазақ аумағының үш генерал-губернаторлыққа бөлінуі;\n4. «Сібір қырғыздары туралы жарғының» қабылдануы.",
+            options: { A: "4, 2, 1, 3", B: "1, 4, 2, 3", C: "4, 1, 2, 3", D: "2, 4, 1, 3" },
+            ans: "A"
+          },
+          {
+            n: 12,
+            context: CONTEXT_11_15,
+            q: "Кестені және тарихи біліміңізді пайдаланып, ХІХ ғасырдың екінші жартысында орыс шаруаларын жаппай қоныстандыруға әсер еткен себепті анықтаңыз:",
+            options: {
+              A: "Ресейдің ішкі губернияларындағы жер тапшылығы және шаруалар толқуын болдырмау",
+              B: "Шаруалар бүліншілігінің тууын болдырмау",
+              C: "Ресейдің соғыстан кейінгі жағдайын жақсарту",
+              D: "Бірінші орыс революциясын тұншықтыру"
+            },
+            ans: "A"
+          },
+          {
+            n: 13,
+            context: CONTEXT_11_15,
+            q: "Кестені және тарихи біліміңізді пайдаланып, патша үкіметінің қазақ өлкесіне орыс шаруаларын қоныстандыру мақсатына тән дәйекті анықтаңыз:",
+            options: {
+              A: "көшпелі өмір салтын енгізу",
+              B: "сенімді тірегін қалыптастыру",
+              C: "мұсылманшылықты тарату",
+              D: "көтерілістерді қолдап отыру"
+            },
+            ans: "B"
+          },
+          {
+            n: 14,
+            context: CONTEXT_11_15,
+            q: "ХІХ ғасырдағы қоныстандыру саясатына қатысты дұрыс дәйектерді анықтаңыз:\nІ. Қазақстанға қоныс аудару жөнінде алғаш рет бастама көтеруші Жетісу әскери генерал-губернаторы Г.А. Колпаковский болды;\nІІ. 1891 жылғы Санкт-Петербург келісімшарты бойынша, ұйғырлар мен дүнгендер Жетісу облысына қоныс аударуға құқықты болды;\nІІІ. Қазақстанға қоныс аударғысы келген ұйғыр мен дүнген шаруалары әдетте ең алдымен жер көріп қайтушыларды жіберді;\nІV. Уақытша Ереже бойынша шаруалар барлық алым-салық түрлерін төлеу мен міндетті борыштарды атқарудан он бес жыл бойы босатылды.",
+            options: { A: "І,ІV", B: "І, ІҮ", C: "І,ІІ", D: "І,ІІІ" },
+            ans: "B"
+          },
+          {
+            n: 15,
+            context: CONTEXT_11_15,
+            q: "Қоныстандыру саясатына қатысты шараларды хронологиялық ретімен орналастырыңыз:\nІ. Транссібір теміржол құрылысының салынуы;\nІІ. Шаруаларды басыбайлы езгіді ұстаудың жойылуы;\nІІІ. Ұйғыр мен дүнгендердің Жетісуға қоныс аударуы;\nІV. Жетісуға шаруаларды қоныстандыру туралы ереженің шығуы.",
+            options: { A: "1,3,2,1", B: "2,4,3,1", C: "4,2,3,1", D: "2,4,1,3" },
+            ans: "B"
+          },
+          {
+            n: 16,
+            context: CONTEXT_16_20,
+            q: "Мәтінді пайдаланып, 1920-жылдардың соңында жазу саласында енгізілген өзгерісті анықтаңыз:",
+            options: {
+              A: "Кириллица әрпі енгізілді",
+              B: "Таза араб әліпбиі енгізілді",
+              C: "Төте жазуға көшірілді",
+              D: "Латын әліпбиіне көшірілді"
+            },
+            ans: "D"
+          },
+          {
+            n: 17,
+            context: CONTEXT_16_20,
+            q: "Мәтінді пайдаланып, А. Байтұрсынұлының әліпби саласында енгізген жаңалығын анықтаңыз:",
+            options: {
+              A: "Хрестоматияны жасап оны кирилицада жазды",
+              B: "Қазақ тілін латын әліпбиіне негіздеді",
+              C: "Латын әліпбиіне көшудің бастамашысы болды",
+              D: "Араб әлібиі негізінде қазақ әліпбиін жетілдірді"
+            },
+            ans: "D"
+          },
+          {
+            n: 18,
+            context: CONTEXT_16_20,
+            q: "Мәтінді пайдаланып, ХХ ғасырдың 20-жылдарында қыздарға арналған мектептер ашылған қалаларды анықтаңыз:",
+            options: {
+              A: "Павлодар, Екібастұз",
+              B: "Атырау, Ақтау",
+              C: "Қостанай, Қызылжар",
+              D: "Алматы, Түркістан"
+            },
+            ans: "D"
+          },
+          {
+            n: 19,
+            context: CONTEXT_16_20,
+            q: "Мәтінді пайдаланып, 1920-жылдары Қазақстанда білім беру ісінің дамуына кедергі келтірген жағдайды анықтаңыз:",
+            options: {
+              A: "Қалалардың, елді мекендердің аздығы",
+              B: "Халық санының аздығы",
+              C: "Табиғат байлықтарының тапшылығы",
+              D: "Оқытушылардың тапшылығы"
+            },
+            ans: "D"
+          },
+          {
+            n: 20,
+            context: CONTEXT_16_20,
+            q: "20.1920 жылдардағы оқулықтар мен авторын сәйкестендір:\n1. Алгебра, 2. Қазақ тілі 3. География 4. Қазақстан тарихы\nА) С. Асфендияров Ә) Ә. Бөкейхан; Б) Қ. Сәтбаев; В) А. Байтұрсынұлы",
+            options: {
+              A: "1-Б,2-В,3-А,4-Ә",
+              B: "1-Б,2-Ә,3-В,4-А",
+              C: "1-Б,2-В,3-Ә,4-А",
+              D: "1-В,2-Б,3-Ә,4-А"
+            },
+            ans: "C"
+          }
+        ]
+      }
+    ];
+
+    let currentVariantIdx = 0;
+    let currentQuestionIdx = 0;
+    let answers = {};
+    let submitted = false;
+    let seconds = 0;
+    let timerId = null;
+
+    const variantSelect = document.getElementById("variantSelect");
+    const quizView = document.getElementById("quizView");
+    const resultView = document.getElementById("resultView");
+    const qCounter = document.getElementById("qCounter");
+    const answeredCounter = document.getElementById("answeredCounter");
+    const timerText = document.getElementById("timerText");
+    const contextBox = document.getElementById("contextBox");
+    const questionText = document.getElementById("questionText");
+    const optionsList = document.getElementById("optionsList");
+    const navGrid = document.getElementById("navGrid");
+    const modeBadge = document.getElementById("modeBadge");
+
+    function startTimer() {
+      clearInterval(timerId);
+      timerId = setInterval(() => {
+        if (submitted) return;
+        seconds++;
+        const m = String(Math.floor(seconds / 60)).padStart(2, "0");
+        const s = String(seconds % 60).padStart(2, "0");
+        timerText.textContent = `Уақыт: ${m}:${s}`;
+      }, 1000);
+    }
+
+    function initVariants() {
+      variantSelect.innerHTML = "";
+      VARIANTS.forEach((v, idx) => {
+        const opt = document.createElement("option");
+        opt.value = idx;
+        opt.textContent = v.title;
+        variantSelect.appendChild(opt);
+      });
+    }
+
+    function currentVariant() {
+      return VARIANTS[currentVariantIdx];
+    }
+
+    function renderQuestion() {
+      const v = currentVariant();
+      const q = v.questions[currentQuestionIdx];
+
+      qCounter.textContent = `Сұрақ ${currentQuestionIdx + 1} / ${v.questions.length}`;
+      const ansCount = Object.keys(answers).length;
+      answeredCounter.textContent = `Белгіленді: ${ansCount} / ${v.questions.length}`;
+
+      if (q.context) {
+        contextBox.textContent = q.context;
+        contextBox.classList.remove("hidden");
+      } else {
+        contextBox.classList.add("hidden");
+      }
+
+      questionText.textContent = `${q.n}. ${q.q}`;
+      optionsList.innerHTML = "";
+
+      ["A", "B", "C", "D"].forEach((key) => {
+        if (!q.options[key]) return;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "option";
+        if (answers[q.n] === key) btn.classList.add("selected");
+
+        btn.innerHTML = `<span class="opt-key">${key}</span><span>${q.options[key]}</span>`;
+        btn.addEventListener("click", () => {
+          if (submitted) return;
+          answers[q.n] = key;
+          renderQuestion();
+          renderNav();
+        });
+        optionsList.appendChild(btn);
+      });
+
+      document.getElementById("prevBtn").disabled = currentQuestionIdx === 0;
+      document.getElementById("nextBtn").disabled = currentQuestionIdx === v.questions.length - 1;
+    }
+
+    function renderNav() {
+      const v = currentVariant();
+      navGrid.innerHTML = "";
+      v.questions.forEach((q, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "nav-btn";
+        btn.textContent = q.n;
+        if (idx === currentQuestionIdx && !submitted) btn.classList.add("current");
+        if (answers[q.n]) btn.classList.add("answered");
+
+        if (submitted) {
+          btn.classList.remove("answered", "current");
+          if (answers[q.n] === q.ans) btn.classList.add("ok");
+          else btn.classList.add("bad");
+        }
+
+        btn.addEventListener("click", () => {
+          currentQuestionIdx = idx;
+          if (submitted) {
+            quizView.classList.remove("hidden");
+            resultView.classList.add("hidden");
+          }
+          renderQuestion();
+          renderNav();
+        });
+        navGrid.appendChild(btn);
+      });
+    }
+
+    function finishTest() {
+      const v = currentVariant();
+      const total = v.questions.length;
+      const answeredCount = Object.keys(answers).length;
+
+      if (answeredCount < total) {
+        const left = total - answeredCount;
+        const ok = confirm(`Әлі ${left} сұрақ белгіленбеген. Тестті аяқтап, нәтижені көресің бе?`);
+        if (!ok) return;
+      }
+
+      submitted = true;
+      clearInterval(timerId);
+      modeBadge.textContent = "Талдау режимі";
+
+      let score = 0;
+      const reviewList = document.getElementById("reviewList");
+      reviewList.innerHTML = "";
+
+      v.questions.forEach((q) => {
+        const userAns = answers[q.n] || "Белгіленбеген";
+        const isCorrect = answers[q.n] === q.ans;
+        if (isCorrect) score++;
+
+        const div = document.createElement("div");
+        div.className = `review-item ${isCorrect ? "ok" : "bad"}`;
+        div.innerHTML = `
+          <div style="display:flex; justify-content:space-between; gap:8px; align-items:center;">
+            <strong>${q.n}-сұрақ</strong>
+            <span class="badge ${isCorrect ? "ok" : "bad"}">${isCorrect ? "Дұрыс (+1)" : "Қате (0)"}</span>
+          </div>
+          <p style="margin:8px 0;">${q.q.replace(/\n/g, "<br>")}</p>
+          <div class="muted">Сенің жауабың: <strong>${userAns}</strong>${userAns !== "Белгіленбеген" && q.options[userAns] ? ` — ${q.options[userAns]}` : ""}</div>
+          <div style="color:#065f46; font-size:13.5px; margin-top:4px;">Дұрыс жауап: <strong>${q.ans}</strong> — ${q.options[q.ans]}</div>
+        `;
+        reviewList.appendChild(div);
+      });
+
+      document.getElementById("resultVariantLabel").textContent = v.title;
+      document.getElementById("scoreText").textContent = `${score} / ${total}`;
+      document.getElementById("percentText").textContent = `Нәтиже: ${Math.round((score / total) * 100)}%`;
+
+      quizView.classList.add("hidden");
+      resultView.classList.remove("hidden");
+      renderNav();
+    }
+
+    function resetTest() {
+      answers = {};
+      submitted = false;
+      currentQuestionIdx = 0;
+      seconds = 0;
+      modeBadge.textContent = "Емтихан режимі";
+      timerText.textContent = "Уақыт: 00:00";
+      resultView.classList.add("hidden");
+      quizView.classList.remove("hidden");
+      startTimer();
+      renderQuestion();
+      renderNav();
+    }
+
+    document.getElementById("prevBtn").addEventListener("click", () => {
+      if (currentQuestionIdx > 0) {
+        currentQuestionIdx--;
+        renderQuestion();
+        renderNav();
+      }
+    });
+
+    document.getElementById("nextBtn").addEventListener("click", () => {
+      if (currentQuestionIdx < currentVariant().questions.length - 1) {
+        currentQuestionIdx++;
+        renderQuestion();
+        renderNav();
+      }
+    });
+
+    document.getElementById("finishBtn").addEventListener("click", finishTest);
+    document.getElementById("finishTopBtn").addEventListener("click", finishTest);
+    document.getElementById("resetBtn").addEventListener("click", resetTest);
+    document.getElementById("backToTestBtn").addEventListener("click", resetTest);
+    document.getElementById("jumpFirstWrongBtn").addEventListener("click", () => {
+      document.getElementById("reviewList").scrollIntoView({ behavior: "smooth" });
+    });
+
+    variantSelect.addEventListener("change", (e) => {
+      currentVariantIdx = Number(e.target.value);
+      resetTest();
+    });
+
+    initVariants();
+    resetTest();
+  </script>
+</body>
+</html>
