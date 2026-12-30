@@ -532,6 +532,110 @@
   </style>
 </head>
 <body>
+  <!-- АВТОРИЗАЦИЯ ТЕРЕЗЕСІ -->
+<div id="authGate" style="position:fixed;inset:0;background:linear-gradient(135deg,#09152d,#162e63);display:flex;align-items:center;justify-content:center;z-index:9999;padding:16px;">
+  <div style="background:#fff;padding:24px;border-radius:18px;max-width:360px;width:100%;box-shadow:0 20px 50px rgba(0,0,0,0.35);">
+    <h2 style="margin:0 0 6px;color:#0f234a;text-align:center;">Қаңтар ҰБТ · 11А</h2>
+    <p id="authSub" style="margin:0 0 16px;color:#64748b;font-size:13.5px;text-align:center;">Жүйеге кіріңіз</p>
+
+    <div style="display:flex;gap:8px;margin-bottom:14px;">
+      <button id="tabLogin" type="button" style="flex:1;padding:8px;border:none;border-radius:10px;background:#162e63;color:#fff;font-weight:700;cursor:pointer;">Кіру</button>
+      <button id="tabRegister" type="button" style="flex:1;padding:8px;border:1px solid #cbd5e1;border-radius:10px;background:#f8fafc;color:#0f234a;font-weight:700;cursor:pointer;">Тіркелу</button>
+    </div>
+
+    <input id="authFullName" type="text" placeholder="Аты-жөніңіз" style="display:none;width:100%;box-sizing:border-box;padding:10px 12px;border:1px solid #cbd5e1;border-radius:10px;margin-bottom:10px;">
+    <input id="authLogin" type="text" placeholder="Логин (мысалы: ali11a)" style="width:100%;box-sizing:border-box;padding:10px 12px;border:1px solid #cbd5e1;border-radius:10px;margin-bottom:10px;">
+    <input id="authPass" type="password" placeholder="Пароль (кемі 6 таңба)" style="width:100%;box-sizing:border-box;padding:10px 12px;border:1px solid #cbd5e1;border-radius:10px;margin-bottom:10px;">
+    <input id="authPromo" type="text" placeholder="Промокод (мысалы: DARYN-01)" style="display:none;width:100%;box-sizing:border-box;padding:10px 12px;border:1px solid #cbd5e1;border-radius:10px;margin-bottom:12px;">
+
+    <button id="authSubmitBtn" type="button" style="width:100%;padding:11px;border:none;border-radius:10px;background:#1d4ed8;color:#fff;font-weight:700;font-size:15px;cursor:pointer;">Кіру</button>
+    <div id="authMsg" style="margin-top:10px;font-size:13px;color:#dc2626;text-align:center;"></div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const SUPABASE_URL = "https://bzajaruoqpjjjoquzuis.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_dv8Ubu4WfOIjmfgqH8neWg_hSQSI4Mm";
+const sb = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+let authMode = "login";
+const toEmail = (login) => `${login.trim().toLowerCase().replace(/[^a-z0-9._-]/g, "")}@kt.local`;
+
+const setMode = (mode) => {
+  authMode = mode;
+  const isReg = mode === "register";
+  document.getElementById("authFullName").style.display = isReg ? "block" : "none";
+  document.getElementById("authPromo").style.display = isReg ? "block" : "none";
+  document.getElementById("authSubmitBtn").textContent = isReg ? "Аккаунт ашу" : "Кіру";
+  document.getElementById("authSub").textContent = isReg ? "Промокодпен тіркелу" : "Жүйеге кіріңіз";
+  document.getElementById("tabLogin").style.background = isReg ? "#f8fafc" : "#162e63";
+  document.getElementById("tabLogin").style.color = isReg ? "#0f234a" : "#fff";
+  document.getElementById("tabRegister").style.background = isReg ? "#162e63" : "#f8fafc";
+  document.getElementById("tabRegister").style.color = isReg ? "#fff" : "#0f234a";
+  document.getElementById("authMsg").textContent = "";
+};
+
+document.getElementById("tabLogin").onclick = () => setMode("login");
+document.getElementById("tabRegister").onclick = () => setMode("register");
+
+async function finishLogin(user) {
+  const { data: prof } = await sb.from("profiles").select("is_blocked").eq("id", user.id).single();
+  if (prof && prof.is_blocked) {
+    await sb.auth.signOut();
+    document.getElementById("authMsg").textContent = "Аккаунтыңыз бұғатталған.";
+    return;
+  }
+  await sb.from("access_logs").insert({ user_id: user.id, event: "login" });
+  document.getElementById("authGate").style.display = "none";
+}
+
+document.getElementById("authSubmitBtn").onclick = async () => {
+  const msg = document.getElementById("authMsg");
+  const login = document.getElementById("authLogin").value;
+  const password = document.getElementById("authPass").value;
+  const fullName = document.getElementById("authFullName").value;
+  const promo = document.getElementById("authPromo").value;
+
+  if (!login || password.length < 6) {
+    msg.textContent = "Логин және кемі 6 таңбалы пароль жазыңыз.";
+    return;
+  }
+  msg.style.color = "#64748b";
+  msg.textContent = "Тексерілуде...";
+
+  if (authMode === "login") {
+    const { data, error } = await sb.auth.signInWithPassword({ email: toEmail(login), password });
+    if (error) { msg.style.color = "#dc2626"; msg.textContent = "Логин немесе пароль қате."; return; }
+    await finishLogin(data.user);
+  } else {
+    if (!fullName.trim() || !promo.trim()) {
+      msg.textContent = "Аты-жөніңіз бен промокодты толтырыңыз.";
+      return;
+    }
+    const { data, error } = await sb.auth.signUp({ email: toEmail(login), password });
+    if (error) { msg.style.color = "#dc2626"; msg.textContent = "Бұл логин бос емес немесе қате."; return; }
+
+    const { error: rpcErr } = await sb.rpc("redeem_promo_and_register", {
+      p_full_name: fullName,
+      p_promo_code: promo
+    });
+    if (rpcErr) {
+      await sb.auth.signOut();
+      msg.style.color = "#dc2626";
+      msg.textContent = "Промокод жарамсыз немесе қолданылып қойған.";
+      return;
+    }
+    await finishLogin(data.user);
+  }
+};
+
+sb.auth.getSession().then(({ data }) => {
+  if (data.session) finishLogin(data.session.user);
+});
+</script>
+```[cite: 11, 13]
+
   <div class="wrap">
     <!-- 1. БАСТЫ БЕТ -->
     <section id="homeView">
