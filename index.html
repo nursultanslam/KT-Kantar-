@@ -546,7 +546,7 @@
     <div>
       <h1 class="brand-title">Қаңтар ҰБТ</h1>
       <div class="brand-sub">Қазақстан тарихы · 35 нұсқа</div>
-      <div class="brand-class">Жетісай «Дарын» мектебі · Нұрсұлтан Слам</div>
+     <div class="brand-class">Жетісай «Дарын» мектебі</div>
       <div class="brand-tags">
         <span class="brand-tag">11А сынып</span>
         <span class="brand-tag">Жаттау + Тест</span>
@@ -633,39 +633,43 @@
       </div>
     </section>
 
-    <!-- 4. ЖАТТАУ РЕЖИМІ -->
-    <section id="studyView" class="hidden">
-      <div class="card">
-        <div class="top-bar">
-          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-            <button id="backToVariantFromStudy" class="btn-back" type="button">← Нұсқа</button>
-            <strong id="studyTitleLabel">1-нұсқа · 1 / 20</strong>
-          </div>
-          <span style="font-size:13.5px;font-weight:700;color:var(--primary);">Жаттау</span>
-        </div>
-
-        <div class="progress-track" style="margin-bottom:14px;">
-          <div id="studyProgressBar" class="progress-fill"></div>
-        </div>
-
-        <div id="studyContextBox" class="context-box hidden"></div>
-        <div id="studyQuestionText" class="q-text"></div>
-
-        <div class="study-answer-box">
-          <small>ДҰРЫС ЖАУАП</small>
-          <div id="studyAnswerText" style="font-weight:700;font-size:15.5px;"></div>
-        </div>
-
-        <div class="study-actions">
-          <button id="markUnknownBtn" class="btn-unknown" type="button">Білмедім</button>
-          <button id="markKnownBtn" class="btn-known" type="button">Білдім</button>
-        </div>
-
-        <div style="text-align:center;margin-top:10px;font-size:12.5px;color:var(--muted);">
-          «Білмедім» деген сұрақ қателер дәптеріне түседі.
-        </div>
+  <!-- 4. ЖАТТАУ РЕЖИМІ (КАРТОЧКА: АЛДЫМЕН СҰРАҚ → ЖАУАПТЫ КӨРСЕТУ → БІЛДІМ/БІЛМЕДІМ) -->
+<section id="studyView" class="hidden">
+  <div class="card">
+    <div class="top-bar">
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        <button id="backToVariantFromStudy" class="btn-back" type="button">← Нұсқа</button>
+        <strong id="studyTitleLabel">1-нұсқа · 1 / 20</strong>
       </div>
-    </section>
+      <span style="font-size:13.5px;font-weight:700;color:var(--primary);">Жаттау</span>
+    </div>
+
+    <div class="progress-track" style="margin-bottom:14px;">
+      <div id="studyProgressBar" class="progress-fill"></div>
+    </div>
+
+    <div id="studyContextBox" class="context-box hidden"></div>
+    <div id="studyQuestionText" class="q-text"></div>
+
+    <button id="revealAnswerBtn" class="btn-primary" type="button" style="width:100%;padding:13px;font-size:16px;margin-top:8px;">
+      Жауапты көрсету
+    </button>
+
+    <div id="studyAnswerBox" class="study-answer-box hidden">
+      <small>ДҰРЫС ЖАУАП</small>
+      <div id="studyAnswerText" style="font-weight:700;font-size:15.5px;"></div>
+    </div>
+
+    <div id="studyActions" class="study-actions hidden">
+      <button id="markUnknownBtn" class="btn-unknown" type="button">Білмедім</button>
+      <button id="markKnownBtn" class="btn-known" type="button">Білдім</button>
+    </div>
+
+    <div style="text-align:center;margin-top:10px;font-size:12.5px;color:var(--muted);">
+      «Білмедім» деген сұрақ қателер дәптеріне түседі.
+    </div>
+  </div>
+</section>
 
     <!-- 5. НӘТИЖЕ ЖӘНЕ ТАЛДАУ -->
     <section id="resultView" class="hidden">
@@ -1070,39 +1074,54 @@
       renderStudy();
       showView("studyView");
     }
+let studyAnswerVisible = false;
 
-    function renderStudy() {
-      const v = getVariant(activeVariantId);
-      const q = v.questions[studyIndex];
-      $("studyTitleLabel").textContent = `${v.id}-нұсқа · ${studyIndex + 1} / ${v.questions.length}`;
-      $("studyProgressBar").style.width = `${((studyIndex + 1) / v.questions.length) * 100}%`;
+function renderStudy() {
+  const v = getVariant(activeVariantId);
+  const q = v.questions[studyIndex];
+  studyAnswerVisible = false;
 
-      if (q.context) {
-        $("studyContextBox").textContent = q.context;
-        $("studyContextBox").classList.remove("hidden");
-      } else {
-        $("studyContextBox").classList.add("hidden");
-      }
+  $("studyTitleLabel").textContent = `${v.id}-нұсқа · ${studyIndex + 1} / ${v.questions.length}`;
+  $("studyProgressBar").style.width = `${((studyIndex + 1) / v.questions.length) * 100}%`;
 
-      $("studyQuestionText").textContent = `${q.n}. ${q.q}`;
-      $("studyAnswerText").textContent = `${q.ans}) ${q.options[q.ans]}`;
-    }
+  if (q.context) {
+    $("studyContextBox").textContent = q.context;
+    $("studyContextBox").classList.remove("hidden");
+  } else {
+    $("studyContextBox").classList.add("hidden");
+  }
 
-    function markStudy(status) {
-      const v = getVariant(activeVariantId);
-      const q = v.questions[studyIndex];
-      state.memorized[qKey(v.id, q.n)] = status;
-      if (status === "unknown") addToNotebook(v.id, q.n);
-      else removeFromNotebook(v.id, q.n);
-      saveState();
+  $("studyQuestionText").textContent = `${q.n}. ${q.q}`;
+  $("studyAnswerText").textContent = `${q.ans}) ${q.options[q.ans]}`;
 
-      if (studyIndex < v.questions.length - 1) {
-        studyIndex++;
-        renderStudy();
-      } else {
-        openVariant(v.id);
-      }
-    }
+  $("revealAnswerBtn").classList.remove("hidden");
+  $("studyAnswerBox").classList.add("hidden");
+  $("studyActions").classList.add("hidden");
+}
+
+$("revealAnswerBtn").addEventListener("click", () => {
+  studyAnswerVisible = true;
+  $("revealAnswerBtn").classList.add("hidden");
+  $("studyAnswerBox").classList.remove("hidden");
+  $("studyActions").classList.remove("hidden");
+});
+
+function markStudy(status) {
+  if (!studyAnswerVisible) return;
+  const v = getVariant(activeVariantId);
+  const q = v.questions[studyIndex];
+  state.memorized[qKey(v.id, q.n)] = status;
+  if (status === "unknown") addToNotebook(v.id, q.n);
+  else removeFromNotebook(v.id, q.n);
+  saveState();
+
+  if (studyIndex < v.questions.length - 1) {
+    studyIndex++;
+    renderStudy();
+  } else {
+    openVariant(v.id);
+  }
+}
 
     /* ҚАТЕЛЕР ДӘПТЕРІ */
     function renderNotebook() {
