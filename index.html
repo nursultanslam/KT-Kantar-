@@ -3,11 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Қаңтар ҰБТ·35 нұсқа </title>
+  <title>Қаңтар ҰБТ · Қазақстан тарихы · 35 нұсқа</title>
   <style>
     :root {
-      --bg: #f4f6fb;
+      --bg: #f1f5f9;
       --card: #ffffff;
+      --navy: #0f234a;
+      --navy-2: #1e3a8a;
       --text: #0f172a;
       --muted: #64748b;
       --border: #e2e8f0;
@@ -16,10 +18,13 @@
       --ok-bg: #ecfdf5;
       --ok-border: #10b981;
       --ok-text: #065f46;
+      --warn-bg: #fffbeb;
+      --warn-border: #d97706;
+      --warn-text: #92400e;
       --bad-bg: #fef2f2;
       --bad-border: #ef4444;
       --bad-text: #991b1b;
-      --shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+      --shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
     }
 
     * { box-sizing: border-box; }
@@ -32,228 +37,421 @@
       line-height: 1.5;
     }
 
-    .container {
-      max-width: 1060px;
+    .wrap {
+      max-width: 920px;
       margin: 0 auto;
-      padding: 18px 14px 48px;
-    }
-
-    header {
-      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
-      color: #fff;
-      border-radius: 18px;
-      padding: 20px 22px;
-      box-shadow: var(--shadow);
-      display: flex;
-      flex-wrap: wrap;
-      gap: 14px;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    header h1 {
-      margin: 0;
-      font-size: clamp(20px, 3vw, 28px);
-      letter-spacing: -0.02em;
-    }
-
-    header p {
-      margin: 4px 0 0;
-      color: rgba(255, 255, 255, 0.82);
-      font-size: 14px;
-    }
-
-    .top-controls {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      align-items: center;
-    }
-
-    select, button {
-      font: inherit;
-      border-radius: 12px;
-      border: 1px solid transparent;
-      cursor: pointer;
-      transition: 0.15s ease;
-    }
-
-    select {
-      padding: 10px 14px;
-      background: #fff;
-      color: var(--text);
-      font-weight: 600;
-    }
-
-    .btn {
-      padding: 10px 16px;
-      font-weight: 600;
-      background: var(--primary);
-      color: #fff;
-    }
-
-    .btn:hover { background: var(--primary-hover); }
-
-    .btn-ghost {
-      background: rgba(255, 255, 255, 0.14);
-      color: #fff;
-      border-color: rgba(255, 255, 255, 0.25);
-    }
-
-    .btn-ghost:hover { background: rgba(255, 255, 255, 0.24); }
-
-    .btn-secondary {
-      background: #e2e8f0;
-      color: var(--text);
-    }
-
-    .btn-secondary:hover { background: #cbd5e1; }
-
-    .grid {
-      display: grid;
-      grid-template-columns: 1fr 290px;
-      gap: 16px;
-      margin-top: 16px;
-      align-items: start;
-    }
-
-    @media (max-width: 860px) {
-      .grid { grid-template-columns: 1fr; }
+      padding: 16px 14px 36px;
     }
 
     .card {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 18px;
-      padding: 20px;
+      padding: 18px;
       box-shadow: var(--shadow);
     }
 
-    .meta-bar {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 14px;
-      font-size: 14px;
-      color: var(--muted);
-      font-weight: 600;
+    .hidden { display: none !important; }
+
+    button {
+      font: inherit;
+      cursor: pointer;
+      border-radius: 12px;
+      border: 1px solid transparent;
+      transition: 0.15s ease;
     }
+
+    button:active { transform: scale(0.98); }
+
+    /* Шапка (басты бет) */
+    .brand-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .logo-svg {
+      width: 66px;
+      height: 66px;
+      flex: 0 0 auto;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: clamp(22px, 3.6vw, 30px);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+
+    .brand-sub {
+      margin: 2px 0 0;
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 14.5px;
+    }
+
+    .brand-class {
+      margin: 2px 0 0;
+      color: var(--muted);
+      font-size: 13.5px;
+    }
+
+    /* Қателер дәптері карточкасы */
+    .notebook-btn {
+      width: 100%;
+      margin-top: 14px;
+      background: #fff;
+      border: 1.5px solid #fca5a5;
+      border-radius: 16px;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      text-align: left;
+      box-shadow: var(--shadow);
+    }
+
+    .notebook-btn:hover { background: #fff5f5; border-color: var(--bad-border); }
+
+    .notebook-title { font-weight: 800; font-size: 16px; color: var(--text); }
+    .notebook-sub { font-size: 13px; color: var(--muted); margin-top: 2px; }
+
+    .notebook-badge {
+      min-width: 40px;
+      height: 32px;
+      padding: 0 10px;
+      border-radius: 999px;
+      background: var(--bad-bg);
+      color: var(--bad-text);
+      font-weight: 800;
+      font-size: 14px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* 35 нұсқа торы */
+    .section-title {
+      margin: 18px 0 4px;
+      font-size: 17px;
+      font-weight: 800;
+    }
+
+    .legend {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    .variants-grid-35 {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 10px;
+    }
+
+    .v-tile {
+      height: 62px;
+      border-radius: 14px;
+      background: #fff;
+      border: 1.5px solid #cbd5e1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 17px;
+      color: var(--text);
+    }
+
+    .v-tile small {
+      font-size: 11px;
+      font-weight: 700;
+      margin-top: 1px;
+    }
+
+    .v-tile.done {
+      border-color: var(--ok-border);
+      background: var(--ok-bg);
+      color: var(--ok-text);
+    }
+
+    .v-tile.progress {
+      border-color: var(--warn-border);
+      background: var(--warn-bg);
+      color: var(--warn-text);
+    }
+
+    .v-tile.locked {
+      opacity: 0.45;
+      background: #f8fafc;
+      cursor: not-allowed;
+    }
+
+    /* Нұсқа беті */
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .btn-back {
+      background: #f1f5f9;
+      color: var(--text);
+      padding: 8px 14px;
+      font-weight: 700;
+      border-color: var(--border);
+    }
+
+    .btn-back:hover { background: #e2e8f0; }
+
+    .progress-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+
+    .progress-head {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 700;
+      font-size: 14px;
+      margin-bottom: 8px;
+    }
+
+    .progress-track {
+      height: 10px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--ok-border);
+      width: 0%;
+      transition: width 0.25s ease;
+    }
+
+    .mode-card {
+      width: 100%;
+      text-align: left;
+      padding: 16px 18px;
+      border-radius: 16px;
+      margin-bottom: 12px;
+      border: 1.5px solid var(--border);
+      background: #fff;
+    }
+
+    .mode-card.primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    .mode-card.primary:hover { background: var(--primary-hover); }
+    .mode-card:not(.primary):hover { border-color: var(--primary); background: #f8fbff; }
+
+    .mode-card strong { display: block; font-size: 19px; }
+    .mode-card span { display: block; font-size: 13.5px; opacity: 0.88; margin-top: 2px; }
+
+    .status-grid-20 {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .status-pill {
+      height: 40px;
+      border-radius: 11px;
+      border: 1.5px solid var(--border);
+      background: #fff;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .status-pill.known { background: var(--ok-bg); border-color: var(--ok-border); color: var(--ok-text); }
+    .status-pill.unknown { background: var(--bad-bg); border-color: var(--bad-border); color: var(--bad-text); }
+
+    /* Тест режимі: жоғарғы көлденең карта */
+    .test-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .test-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .timer-pill {
+      background: var(--primary);
+      color: #fff;
+      padding: 5px 13px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      font-size: 14px;
+    }
+
+    .timer-pill.low { background: var(--bad-border); }
+
+    .pause-btn {
+      background: #e2e8f0;
+      color: var(--text);
+      padding: 6px 12px;
+      font-weight: 700;
+    }
+
+    .strip-map {
+      display: flex;
+      gap: 7px;
+      overflow-x: auto;
+      padding: 6px 2px 10px;
+      margin-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .strip-btn {
+      min-width: 38px;
+      height: 38px;
+      border-radius: 999px;
+      border: 1.5px solid #cbd5e1;
+      background: #fff;
+      font-weight: 800;
+      color: var(--text);
+      flex: 0 0 auto;
+    }
+
+    .strip-btn.answered { background: #dbeafe; border-color: var(--primary); color: #1d4ed8; }
+    .strip-btn.current { outline: 2.5px solid var(--primary); outline-offset: 1px; }
+    .strip-btn.ok { background: var(--ok-bg); border-color: var(--ok-border); color: var(--ok-text); }
+    .strip-btn.bad { background: var(--bad-bg); border-color: var(--bad-border); color: var(--bad-text); }
 
     .context-box {
       background: #f8fafc;
       border-left: 4px solid var(--primary);
       border-radius: 12px;
-      padding: 14px 16px;
-      margin-bottom: 16px;
-      font-size: 14.5px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      font-size: 14px;
       color: #1e293b;
       white-space: pre-line;
     }
 
-    .question-text {
+    .q-text {
       font-size: 17px;
-      font-weight: 600;
-      margin: 0 0 16px;
+      font-weight: 700;
+      margin: 0 0 14px;
       white-space: pre-line;
     }
 
-    .options {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
+    .opt-list { display: flex; flex-direction: column; gap: 10px; }
 
-    .option {
+    .opt-btn {
+      width: 100%;
       display: flex;
       align-items: flex-start;
       gap: 12px;
-      width: 100%;
       text-align: left;
       padding: 13px 15px;
       background: #fff;
       border: 1.5px solid var(--border);
       border-radius: 14px;
       color: var(--text);
-      font-size: 15.5px;
+      font-size: 15px;
     }
 
-    .option:hover { border-color: #93c5fd; background: #f8fbff; }
-
-    .option.selected {
-      border-color: var(--primary);
-      background: #eff6ff;
-      font-weight: 600;
-    }
-
-    .option.correct-review {
-      border-color: var(--ok-border);
-      background: var(--ok-bg);
-      color: var(--ok-text);
-      font-weight: 600;
-    }
-
-    .option.wrong-review {
-      border-color: var(--bad-border);
-      background: var(--bad-bg);
-      color: var(--bad-text);
-    }
+    .opt-btn:hover { border-color: #93c5fd; background: #f8fbff; }
+    .opt-btn.selected { border-color: var(--primary); background: #eff6ff; font-weight: 700; }
 
     .opt-key {
       min-width: 28px;
       height: 28px;
       border-radius: 8px;
+      background: #e2e8f0;
+      font-weight: 800;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      background: #e2e8f0;
-      font-weight: 700;
       font-size: 13.5px;
     }
 
-    .nav-actions {
+    .test-footer-nav {
       display: flex;
-      flex-wrap: wrap;
       justify-content: space-between;
       gap: 10px;
-      margin-top: 20px;
+      flex-wrap: wrap;
+      margin-top: 18px;
       padding-top: 14px;
       border-top: 1px solid var(--border);
     }
 
-    .nav-grid {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 8px;
+    .btn-primary { background: var(--primary); color: #fff; padding: 10px 16px; font-weight: 700; }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-soft { background: #e2e8f0; color: var(--text); padding: 10px 16px; font-weight: 700; }
+    .btn-soft:hover { background: #cbd5e1; }
+
+    /* Жаттау режимі */
+    .study-answer-box {
+      margin-top: 12px;
+      background: var(--ok-bg);
+      border: 1.5px solid var(--ok-border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      color: var(--ok-text);
     }
 
-    .nav-btn {
-      height: 40px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: #fff;
-      font-weight: 700;
-      color: var(--text);
-    }
-
-    .nav-btn.answered { background: #dbeafe; border-color: #60a5fa; color: #1e40af; }
-    .nav-btn.current { outline: 2px solid var(--primary); outline-offset: 1px; }
-    .nav-btn.ok { background: var(--ok-bg); border-color: var(--ok-border); color: var(--ok-text); }
-    .nav-btn.bad { background: var(--bad-bg); border-color: var(--bad-border); color: var(--bad-text); }
-
-    .summary-banner {
-      margin-top: 18px;
-      background: #f8fafc;
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 18px;
-    }
-
-    .score-big {
-      font-size: 28px;
+    .study-answer-box small {
+      display: block;
+      font-size: 11.5px;
       font-weight: 800;
-      color: var(--primary);
+      letter-spacing: 0.04em;
+      margin-bottom: 4px;
     }
+
+    .study-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .btn-unknown {
+      background: #fff;
+      color: var(--bad-text);
+      border: 1.5px solid var(--bad-border);
+      padding: 13px;
+      font-weight: 800;
+      font-size: 16px;
+    }
+
+    .btn-known {
+      background: #15803d;
+      color: #fff;
+      padding: 13px;
+      font-weight: 800;
+      font-size: 16px;
+    }
+
+    .btn-known:hover { background: #166534; }
+
+    /* Нәтиже және талдау */
+    .score-big { font-size: 30px; font-weight: 900; color: var(--primary); }
 
     .review-item {
       border: 1px solid var(--border);
@@ -266,106 +464,216 @@
     .review-item.ok { border-left: 5px solid var(--ok-border); }
     .review-item.bad { border-left: 5px solid var(--bad-border); }
 
-    .badge {
-      display: inline-block;
-      padding: 2px 9px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 700;
+    /* Қою көк footer */
+    .site-footer {
+      margin-top: 22px;
+      background: linear-gradient(180deg, var(--navy) 0%, #09152d 100%);
+      color: #fff;
+      border-radius: 20px;
+      padding: 26px 20px;
+      text-align: center;
+      box-shadow: var(--shadow);
     }
 
-    .badge.ok { background: var(--ok-bg); color: var(--ok-text); }
-    .badge.bad { background: var(--bad-bg); color: var(--bad-text); }
+    .site-footer .logo-svg {
+      width: 68px;
+      height: 68px;
+      margin: 0 auto 10px;
+      display: block;
+    }
 
-    .muted { color: var(--muted); font-size: 13.5px; }
-    .hidden { display: none; }
-    #quizView .meta-bar{position:sticky;top:0;z-index:5;background:var(--card);padding:10px 0;margin-top:-10px}
-#timerText{background:var(--primary);color:#fff;border-radius:999px;padding:2px 12px;font-variant-numeric:tabular-nums}
-#timerText.timer-low{background:var(--bad-border);animation:pulse 1s infinite}
-@keyframes pulse{50%{opacity:.6}}
-.option:active{transform:scale(.98)}
-.variant-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:12px}
-@media(min-width:600px){.variant-grid{grid-template-columns:repeat(7,1fr)}}
-.variant-btn{height:54px;border-radius:12px;border:1.5px solid var(--border);background:#fff;font-weight:800;font-size:17px;color:var(--text)}
-.variant-btn small{display:block;font-size:11px;font-weight:600;color:var(--ok-text)}
-.variant-btn.done{border-color:var(--ok-border);background:var(--ok-bg)}
-.variant-btn.active{outline:2px solid var(--primary);outline-offset:1px}
-.variant-btn:disabled{opacity:.35;cursor:default}
+    .footer-school { font-size: 19px; font-weight: 800; margin: 0; }
+    .footer-sub { color: rgba(255, 255, 255, 0.78); font-size: 13.5px; margin: 4px 0 12px; }
+    .footer-author { font-weight: 700; font-size: 14.5px; margin: 0; }
+    .footer-copy { color: rgba(255, 255, 255, 0.65); font-size: 12.5px; margin: 4px 0 12px; }
+
+    .footer-contacts {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .footer-link {
+      color: #fff;
+      text-decoration: none;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .footer-link:hover { background: rgba(255, 255, 255, 0.22); }
   </style>
 </head>
 <body>
-  <div class="container">
-    <header>
-      <div>
-        <h1>Қаңтар ҰБТ · 35 нұсқа </h1>
-        <p>Тест аяқталған соң қорытынды мен талдау шығады</p>
-      </div>
-      <div class="top-controls">
-    <button class="btn btn-ghost" id="variantsBtn" type="button">Нұсқалар ▦</button>
-        <button class="btn btn-ghost" id="finishTopBtn" type="button">Тестті аяқтау</button>
-        <button class="btn btn-ghost" id="resetBtn" type="button">Қайта бастау</button>
-      </div>
-    </header>
-    <section id="variantPanel" class="card hidden" style="margin-top:16px">
-  <strong>Нұсқаны таңдаңыз</strong>
-  <div id="variantGrid" class="variant-grid"></div>
-</section>
-
-    <div class="grid">
-      <main class="card">
-       <section id="startView" class="hidden">
-  <div class="summary-banner" style="text-align:center">
-    <div class="muted" id="startVariantLabel"></div>
-    <div class="score-big" id="startInfo"></div>
-    <p class="muted">«Бастау» басқанда таймер іске қосылады.</p>
-    <button class="btn" id="startBtn" type="button">Тестті бастау</button>
-  </div>
-</section>
-        <div id="quizView">
-          <div class="meta-bar">
-            <span id="qCounter">Сұрақ 1 / 20</span>
-            <span id="answeredCounter">Белгіленді: 0 / 20</span>
-            <span id="timerText">Уақыт: 00:00</span>
-            <button class="btn btn-secondary" id="pauseBtn" type="button" style="padding:4px 12px">⏸ Үзіліс</button>
+  <div class="wrap">
+    <!-- 1. БАСТЫ БЕТ -->
+    <section id="homeView">
+      <div class="card">
+        <div class="brand-header">
+         <img src="logo.jpg" alt="Жетісай Дарын логотипі" class="logo-svg" style="border-radius:50%; object-fit:cover;">
+          <div>
+            <h1 class="brand-title">Қаңтар ҰБТ</h1>
+            <div class="brand-sub">Қазақстан тарихы · 35 нұсқа</div>
+            <div class="brand-class">11А сынып оқушылары үшін · Жетісай Дарын</div>
           </div>
+        </div>
+      </div>
 
-          <div id="contextBox" class="context-box hidden"></div>
-          <div id="questionText" class="question-text"></div>
-          <div id="optionsList" class="options"></div>
+      <button id="openNotebookBtn" class="notebook-btn" type="button">
+        <div>
+          <div class="notebook-title">Қателер дәптері</div>
+          <div class="notebook-sub">қайта жаттауға арналған сұрақтар</div>
+        </div>
+        <span id="notebookCountBadge" class="notebook-badge">0</span>
+      </button>
 
-          <div class="nav-actions">
-            <button class="btn btn-secondary" id="prevBtn" type="button">← Алдыңғы</button>
-            <div style="display:flex; gap:10px; flex-wrap:wrap;">
-              <button class="btn btn-secondary" id="nextBtn" type="button">Келесі →</button>
-              <button class="btn" id="finishBtn" type="button">Тестті аяқтау</button>
-            </div>
+      <div class="section-title">Нұсқаны таңдаңыз</div>
+      <div class="legend">жасыл: жаттадым · сары: жаттап жатырмын · сұр: жаңа</div>
+      <div id="homeVariantsGrid" class="variants-grid-35"></div>
+    </section>
+
+    <!-- 2. НҰСҚА БЕТІ -->
+    <section id="variantView" class="hidden">
+      <div class="card">
+        <div class="top-bar">
+          <button id="backToHomeFromVariant" class="btn-back" type="button">← Басты бет</button>
+          <strong id="variantViewTitle" style="font-size:20px;">1-нұсқа</strong>
+        </div>
+
+        <div class="progress-box">
+          <div class="progress-head">
+            <span>Жаттау барысы</span>
+            <span id="variantMemorizedText">0 / 20</span>
+          </div>
+          <div class="progress-track">
+            <div id="variantProgressBar" class="progress-fill"></div>
           </div>
         </div>
 
-        <section id="resultView" class="hidden">
-          <div class="summary-banner">
-            <div class="muted" id="resultVariantLabel">1-нұсқа</div>
-            <div class="score-big" id="scoreText">0 / 20</div>
-            <div id="percentText" class="muted"></div>
-            <div style="margin-top:12px; display:flex; gap:10px; flex-wrap:wrap;">
-              <button class="btn" id="backToTestBtn" type="button">Қайта тапсыру</button>
-              <button class="btn btn-secondary" id="retryWrongBtn" type="button">Қателермен жұмыс</button>
-              <button class="btn btn-secondary" id="jumpFirstWrongBtn" type="button">Талдауға өту</button>
-            </div>
-          </div>
-          <div id="reviewList"></div>
-        </section>
-      </main>
+        <button id="goStudyBtn" class="mode-card primary" type="button">
+          <strong>Жаттау</strong>
+          <span>Сұрақты оқы, жауапты көр, өзіңді бағала</span>
+        </button>
 
-      <aside class="card">
-        <div class="meta-bar" style="margin-bottom:10px;">
-          <span>Сұрақтар картасы</span>
-          <span id="modeBadge">Емтихан режимі</span>
+        <button id="goTestBtn" class="mode-card" type="button">
+          <strong>Тест</strong>
+          <span>20 минут · нәтиже мен талдау</span>
+        </button>
+
+        <div class="section-title" style="margin-top:16px;">Сұрақтар</div>
+        <div id="variantStatusGrid" class="status-grid-20"></div>
+      </div>
+    </section>
+
+    <!-- 3. ТЕСТ РЕЖИМІ -->
+    <section id="testView" class="hidden">
+      <div class="card">
+        <div class="test-head">
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <button id="backToVariantFromTest" class="btn-back" type="button">← Нұсқа</button>
+            <strong id="testTitleLabel">1-нұсқа · тест · 1 / 20</strong>
+          </div>
+          <div class="test-controls">
+            <span id="testTimerPill" class="timer-pill">20:00</span>
+            <button id="pauseTestBtn" class="pause-btn" type="button">Үзіліс</button>
+          </div>
         </div>
-        <div id="navGrid" class="nav-grid"></div>
-      <p class="muted" style="margin-top:14px;">20/20 алуыңа тілектеспін!<br> Сәттілік!</p>
-      </aside>
-    </div>
+
+        <!-- Карта тек тест режимінде, жоғарыда көлденең жолақ -->
+        <div id="testStripMap" class="strip-map"></div>
+
+        <div id="testContextBox" class="context-box hidden"></div>
+        <div id="testQuestionText" class="q-text"></div>
+        <div id="testOptionsList" class="opt-list"></div>
+
+        <div class="test-footer-nav">
+          <button id="prevTestBtn" class="btn-soft" type="button">← Артқа</button>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button id="nextTestBtn" class="btn-primary" type="button">Келесі →</button>
+            <button id="finishTestBtn" class="btn-soft" type="button">Аяқтау</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. ЖАТТАУ РЕЖИМІ -->
+    <section id="studyView" class="hidden">
+      <div class="card">
+        <div class="top-bar">
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <button id="backToVariantFromStudy" class="btn-back" type="button">← Нұсқа</button>
+            <strong id="studyTitleLabel">1-нұсқа · 1 / 20</strong>
+          </div>
+          <span style="font-size:13.5px;font-weight:700;color:var(--primary);">Жаттау</span>
+        </div>
+
+        <div class="progress-track" style="margin-bottom:14px;">
+          <div id="studyProgressBar" class="progress-fill"></div>
+        </div>
+
+        <div id="studyContextBox" class="context-box hidden"></div>
+        <div id="studyQuestionText" class="q-text"></div>
+
+        <div class="study-answer-box">
+          <small>ДҰРЫС ЖАУАП</small>
+          <div id="studyAnswerText" style="font-weight:700;font-size:15.5px;"></div>
+        </div>
+
+        <div class="study-actions">
+          <button id="markUnknownBtn" class="btn-unknown" type="button">Білмедім</button>
+          <button id="markKnownBtn" class="btn-known" type="button">Білдім</button>
+        </div>
+
+        <div style="text-align:center;margin-top:10px;font-size:12.5px;color:var(--muted);">
+          «Білмедім» деген сұрақ қателер дәптеріне түседі.
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. НӘТИЖЕ ЖӘНЕ ТАЛДАУ -->
+    <section id="resultView" class="hidden">
+      <div class="card">
+        <div class="top-bar">
+          <button id="backToVariantFromResult" class="btn-back" type="button">← Нұсқаға оралу</button>
+          <strong id="resultTitleLabel">Нәтиже</strong>
+        </div>
+        <div id="resultScoreBig" class="score-big">0 / 20</div>
+        <div id="resultSummarySub" style="color:var(--muted);margin-bottom:12px;"></div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px;">
+          <button id="retryTestBtn" class="btn-primary" type="button">Қайта тапсыру</button>
+          <button id="studyMistakesBtn" class="btn-soft" type="button">Қателерді жаттау</button>
+        </div>
+        <div id="resultReviewList"></div>
+      </div>
+    </section>
+
+    <!-- 6. ҚАТЕЛЕР ДӘПТЕРІ -->
+    <section id="notebookView" class="hidden">
+      <div class="card">
+        <div class="top-bar">
+          <button id="backToHomeFromNotebook" class="btn-back" type="button">← Басты бет</button>
+          <strong style="font-size:19px;">Қателер дәптері</strong>
+        </div>
+        <div id="notebookItems"></div>
+      </div>
+    </section>
+
+    <!-- ҚОЮ КӨК FOOTER -->
+    <footer class="site-footer">
+    <img src="logo.jpg" alt="Жетісай Дарын логотипі" class="logo-svg" style="border-radius:50%; object-fit:cover;">
+      <p class="footer-school">Жетісай «Дарын» мектебі</p>
+      <p class="footer-sub">Қаңтар ҰБТ дайындық платформасы · Қазақстан тарихы</p>
+      <p class="footer-author">Дайындаған: Нұрсұлтан Слам · 11А сынып</p>
+      <p class="footer-copy">© 2026 · 11А сынып оқушылары үшін</p>
+      <div class="footer-contacts">
+        <a class="footer-link" href="https://instagram.com/nursultanslam" target="_blank" rel="noopener">Instagram: @nursultanslam</a>
+        <a class="footer-link" href="tel:+77788426170">+7 778 842 61 70</a>
+      </div>
+    </footer>
   </div>
 
   <script>
@@ -379,794 +687,454 @@
         id: 1,
         title: "1-нұсқа (2026)",
         questions: [
-          {
-            n: 1,
-            q: "XIX ғасырдың 20-жылдарындағы патша реформаларына қатысты оқиғалардың хронологиялық реттілігін анықтаңыз:\n1. Аягөз округі құрылды;\n2. «Сібір қазақтары туралы Жарғы» қабылданды;\n3. «Орынбор қазақтар туралы Жарғы» қабылданды;\n4. Ақмола округі құрылды.",
-            options: { A: "4.1.2.3", B: "3.2.4.1", C: "1.2.3.4", D: "2.3.1.4" },
-            ans: "D"
-          },
-          {
-            n: 2,
-            q: "Түргеш мемлекетіне шығыстан қауіп төндірген мемлекет:",
-            options: { A: "Хазар қағанаты", B: "Шығыс Түрік қағанаты", C: "Ұйғыр қағанаты", D: "Қарлұқ қағанаты" },
-            ans: "B"
-          },
-          {
-            n: 3,
-            q: "Қазақ хандарын соларға қатысты дұрыс дәйектермен сәйкестендіріңіз:\n1. Қасым; 2. Хақназар; 3. Тәуекел; 4. Есім.\nА. Аласапыран жылдары билік үшін күреске қатысуға тым жас болды;\nӘ. Шайбанидың інісі Махмұт сұлтанды отбасымен бірге тұтқынға түсірді;\nБ. Шыңғыс хан ұрпақтарының саяси құқықтарын шектеп, тайпалар мен ру көсемдерінің құқықтарын кеңейтті;\nВ. Ұлдарының бірін қарақалпақ руларының, ал інісін қалмақтардың басқарушысы етіп қойды.",
-            options: { A: "1-А,2-Б,3-Ә,4-В", B: "1-Б,2-В,3-А,4-Ә", C: "1-А,2-Б,3-В,4-Ә", D: "1-Ә,2-А,3-В,4-Б" },
-            ans: "D"
-          },
-          {
-            n: 4,
-            q: "Қазіргі кезеңде «Орталық Азияға» кіретін елдердің бірі:",
-            options: { A: "Корея", B: "Шығыс Қытай", C: "Өзбекстан", D: "Түркия" },
-            ans: "C"
-          },
-          {
-            n: 5,
-            q: "Дұрыс дәйектерді анықтаңыз:\nІ. Сібір казактарының әскери штабы Орынбор қаласында орналасты;\nІІ. XVI ғасырда Жайық казактары қауымдастығы пайда болды;\nІІІ. XIX ғасырда Жетісу казактары Сібір казактарынан жасақталды;\nІV. XVII ғасырда Астрахан казактарынан Дон казактары бөлініп шықты.",
-            options: { A: "І,ІІ", B: "ІІ,ІV", C: "ІІІ,ІV", D: "ІІ,ІІІ" },
-            ans: "D"
-          },
-          {
-            n: 6,
-            q: "1947 жылы карточкалық жүйе жойылып, енгізілген реформа:",
-            options: { A: "салық", B: "әкімшілік", C: "сауда", D: "ақша" },
-            ans: "D"
-          },
-          {
-            n: 7,
-            q: "Орта ғасырларда малшылар төлеген салық:",
-            options: { A: "баж", B: "құшыр", C: "зекет", D: "харадж" },
-            ans: "C"
-          },
-          {
-            n: 8,
-            q: "1909 жылы 4 миллион пұт тұз өндірілген солтүстік-шығыс Қазақстандағы кәсіпшілік:",
-            options: { A: "Басқұншақ", B: "Елтай", C: "Коряков", D: "Ембі" },
-            ans: "C"
-          },
-          {
-            n: 9,
-            q: "Тұңғыш қазақ кәсіби театрының тарихына байланысты дұрыс дәйектерді анықтаңыз:\nІ. Тұңғыш қазақ театры алғаш рет Қызылордада ашылды;\nІІ. Театрдың алғашқы басшысы Ә. Қашаубаев болды;\nІІІ. Театр сахнасында қойылған алғашқы қойылымы «Еңлік-Кебек» пьесасы;\nІV. Театр сахнасында қойылған алғашқы қойылымы «Абай» пьесасы.",
-            options: { A: "І,ІІ", B: "ІІ,ІV", C: "ІІІ,ІV", D: "І,ІІІ" },
-            ans: "D"
-          },
-          {
-            n: 10,
-            q: "Саяси қайраткерлерді олардың атқарған қызметімен сәйкестендіріңіз:\n1. С. Меңдешев; 2. В. Радус-Зенькович; 3. С. Пестковский.\nА) Қазақ АҚСР ХКК-нің төрағасы;\nӘ) Қазақ АҚСР ОАК-нің төрағасы;\nБ) Қырғыз (Қазақ) революциялық комитетінің төрағасы.",
-            options: { A: "1-Б; 2-А; 3-Ә", B: "1-А; 2-Ә; 3-Б", C: "1-Ә; 2-А; 3-Б", D: "1-Б; 2-Ә; 3-A" },
-            ans: "C"
-          },
-          {
-            n: 11,
-            context: CONTEXT_11_15,
-            q: "XVIII–XIX ғасырлардағы патша үкіметінің әкімшілік реформалары мен жарғыларының қабылдану реттілігін анықтаңыз:\n1. Кіші жүзде хандық биліктің жойылып, Шекаралық комиссияның құрылуы;\n2. «Орынбор қырғыздары туралы жарғының» қабылдануы;\n3. Далалық облыстарды басқару туралы «Жаңа ережеге» сәйкес Қазақ аумағының үш генерал-губернаторлыққа бөлінуі;\n4. «Сібір қырғыздары туралы жарғының» қабылдануы.",
-            options: { A: "4, 2, 1, 3", B: "1, 4, 2, 3", C: "4, 1, 2, 3", D: "2, 4, 1, 3" },
-            ans: "A"
-          },
-          {
-            n: 12,
-            context: CONTEXT_11_15,
-            q: "Кестені және тарихи біліміңізді пайдаланып, ХІХ ғасырдың екінші жартысында орыс шаруаларын жаппай қоныстандыруға әсер еткен себепті анықтаңыз:",
-            options: {
-              A: "Шаруалар бүліншілігінің тууын болдырмау",
-              B: " Ресейдің ішкі губернияларындағы жер тапшылығы және шаруалар толқуын болдырмау",
-              C: "Ресейдің соғыстан кейінгі жағдайын жақсарту",
-              D: "Бірінші орыс революциясын тұншықтыру"
-            },
-            ans: "A"
-          },
-          {
-            n: 13,
-            context: CONTEXT_11_15,
-            q: "Кестені және тарихи біліміңізді пайдаланып, патша үкіметінің қазақ өлкесіне орыс шаруаларын қоныстандыру мақсатына тән дәйекті анықтаңыз:",
-            options: {
-              A: "көшпелі өмір салтын енгізу",
-              B: "сенімді тірегін қалыптастыру",
-              C: "мұсылманшылықты тарату",
-              D: "көтерілістерді қолдап отыру"
-            },
-            ans: "B"
-          },
-          {
-            n: 14,
-            context: CONTEXT_11_15,
-            q: "ХІХ ғасырдағы қоныстандыру саясатына қатысты дұрыс дәйектерді анықтаңыз:\nІ. Қазақстанға қоныс аудару жөнінде алғаш рет бастама көтеруші Жетісу әскери генерал-губернаторы Г.А. Колпаковский болды;\nІІ. 1891 жылғы Санкт-Петербург келісімшарты бойынша, ұйғырлар мен дүнгендер Жетісу облысына қоныс аударуға құқықты болды;\nІІІ. Қазақстанға қоныс аударғысы келген ұйғыр мен дүнген шаруалары әдетте ең алдымен жер көріп қайтушыларды жіберді;\nІV. Уақытша Ереже бойынша шаруалар барлық алым-салық түрлерін төлеу мен міндетті борыштарды атқарудан он бес жыл бойы босатылды.",
-            options: { A: "IІ,ІV", B: "І, ІҮ", C: "І,ІІ", D: "І,ІІІ" },
-            ans: "B"
-          },
-          {
-            n: 15,
-            context: CONTEXT_11_15,
-            q: "Қоныстандыру саясатына қатысты шараларды хронологиялық ретімен орналастырыңыз:\nІ. Транссібір теміржол құрылысының салынуы;\nІІ. Шаруаларды басыбайлы езгіді ұстаудың жойылуы;\nІІІ. Ұйғыр мен дүнгендердің Жетісуға қоныс аударуы;\nІV. Жетісуға шаруаларды қоныстандыру туралы ереженің шығуы.",
-            options: { A: "1,3,2,1", B: "2,4,3,1", C: "4,2,3,1", D: "2,4,1,3" },
-            ans: "B"
-          },
-          {
-            n: 16,
-            context: CONTEXT_16_20,
-            q: "Мәтінді пайдаланып, 1920-жылдардың соңында жазу саласында енгізілген өзгерісті анықтаңыз:",
-            options: {
-              A: "Кириллица әрпі енгізілді",
-              B: "Таза араб әліпбиі енгізілді",
-              C: "Төте жазуға көшірілді",
-              D: "Латын әліпбиіне көшірілді"
-            },
-            ans: "D"
-          },
-          {
-            n: 17,
-            context: CONTEXT_16_20,
-            q: "Мәтінді пайдаланып, А. Байтұрсынұлының әліпби саласында енгізген жаңалығын анықтаңыз:",
-            options: {
-              A: "Хрестоматияны жасап оны кирилицада жазды",
-              B: "Қазақ тілін латын әліпбиіне негіздеді",
-              C: "Латын әліпбиіне көшудің бастамашысы болды",
-              D: "Араб әлібиі негізінде қазақ әліпбиін жетілдірді"
-            },
-            ans: "D"
-          },
-          {
-            n: 18,
-            context: CONTEXT_16_20,
-            q: "Мәтінді пайдаланып, ХХ ғасырдың 20-жылдарында қыздарға арналған мектептер ашылған қалаларды анықтаңыз:",
-            options: {
-              A: "Павлодар, Екібастұз",
-              B: "Атырау, Ақтау",
-              C: "Қостанай, Қызылжар",
-              D: "Алматы, Түркістан"
-            },
-            ans: "D"
-          },
-          {
-            n: 19,
-            context: CONTEXT_16_20,
-            q: "Мәтінді пайдаланып, 1920-жылдары Қазақстанда білім беру ісінің дамуына кедергі келтірген жағдайды анықтаңыз:",
-            options: {
-              A: "Қалалардың, елді мекендердің аздығы",
-              B: "Халық санының аздығы",
-              C: "Табиғат байлықтарының тапшылығы",
-              D: "Оқытушылардың тапшылығы"
-            },
-            ans: "D"
-          },
-          {
-            n: 20,
-            context: CONTEXT_16_20,
-            q: "20.1920 жылдардағы оқулықтар мен авторын сәйкестендір:\n1. Алгебра, 2. Қазақ тілі 3. География 4. Қазақстан тарихы\nА) С. Асфендияров Ә) Ә. Бөкейхан; Б) Қ. Сәтбаев; В) А. Байтұрсынұлы",
-            options: {
-              A: "1-Б,2-В,3-А,4-Ә",
-              B: "1-Б,2-Ә,3-В,4-А",
-              C: "1-Б,2-В,3-Ә,4-А",
-              D: "1-В,2-Б,3-Ә,4-А"
-            },
-            ans: "C"
-          }
+          { n: 1, q: "XIX ғасырдың 20-жылдарындағы патша реформаларына қатысты оқиғалардың хронологиялық реттілігін анықтаңыз:\n1. Аягөз округі құрылды;\n2. «Сібір қазақтары туралы Жарғы» қабылданды;\n3. «Орынбор қазақтар туралы Жарғы» қабылданды;\n4. Ақмола округі құрылды.", options: { A: "4.1.2.3", B: "3.2.4.1", C: "1.2.3.4", D: "2.3.1.4" }, ans: "D" },
+          { n: 2, q: "Түргеш мемлекетіне шығыстан қауіп төндірген мемлекет:", options: { A: "Хазар қағанаты", B: "Шығыс Түрік қағанаты", C: "Ұйғыр қағанаты", D: "Қарлұқ қағанаты" }, ans: "B" },
+          { n: 3, q: "Қазақ хандарын соларға қатысты дұрыс дәйектермен сәйкестендіріңіз:\n1. Қасым; 2. Хақназар; 3. Тәуекел; 4. Есім.\nА. Аласапыран жылдары билік үшін күреске қатысуға тым жас болды;\nӘ. Шайбанидың інісі Махмұт сұлтанды отбасымен бірге тұтқынға түсірді;\nБ. Шыңғыс хан ұрпақтарының саяси құқықтарын шектеп, тайпалар мен ру көсемдерінің құқықтарын кеңейтті;\nВ. Ұлдарының бірін қарақалпақ руларының, ал інісін қалмақтардың басқарушысы етіп қойды.", options: { A: "1-А,2-Б,3-Ә,4-В", B: "1-Б,2-В,3-А,4-Ә", C: "1-А,2-Б,3-В,4-Ә", D: "1-Ә,2-А,3-В,4-Б" }, ans: "D" },
+          { n: 4, q: "Қазіргі кезеңде «Орталық Азияға» кіретін елдердің бірі:", options: { A: "Корея", B: "Шығыс Қытай", C: "Өзбекстан", D: "Түркия" }, ans: "C" },
+          { n: 5, q: "Дұрыс дәйектерді анықтаңыз:\nІ. Сібір казактарының әскери штабы Орынбор қаласында орналасты;\nІІ. XVI ғасырда Жайық казактары қауымдастығы пайда болды;\nІІІ. XIX ғасырда Жетісу казактары Сібір казактарынан жасақталды;\nІV. XVII ғасырда Астрахан казактарынан Дон казактары бөлініп шықты.", options: { A: "І,ІІ", B: "ІІ,ІV", C: "ІІІ,ІV", D: "ІІ,ІІІ" }, ans: "D" },
+          { n: 6, q: "1947 жылы карточкалық жүйе жойылып, енгізілген реформа:", options: { A: "салық", B: "әкімшілік", C: "сауда", D: "ақша" }, ans: "D" },
+          { n: 7, q: "Орта ғасырларда малшылар төлеген салық:", options: { A: "баж", B: "құшыр", C: "зекет", D: "харадж" }, ans: "C" },
+          { n: 8, q: "1909 жылы 4 миллион пұт тұз өндірілген солтүстік-шығыс Қазақстандағы кәсіпшілік:", options: { A: "Басқұншақ", B: "Елтай", C: "Коряков", D: "Ембі" }, ans: "C" },
+          { n: 9, q: "Тұңғыш қазақ кәсіби театрының тарихына байланысты дұрыс дәйектерді анықтаңыз:\nІ. Тұңғыш қазақ театры алғаш рет Қызылордада ашылды;\nІІ. Театрдың алғашқы басшысы Ә. Қашаубаев болды;\nІІІ. Театр сахнасында қойылған алғашқы қойылымы «Еңлік-Кебек» пьесасы;\nІV. Театр сахнасында қойылған алғашқы қойылымы «Абай» пьесасы.", options: { A: "І,ІІ", B: "ІІ,ІV", C: "ІІІ,ІV", D: "І,ІІІ" }, ans: "D" },
+          { n: 10, q: "Саяси қайраткерлерді олардың атқарған қызметімен сәйкестендіріңіз:\n1. С. Меңдешев; 2. В. Радус-Зенькович; 3. С. Пестковский.\nА) Қазақ АҚСР ХКК-нің төрағасы;\nӘ) Қазақ АҚСР ОАК-нің төрағасы;\nБ) Қырғыз (Қазақ) революциялық комитетінің төрағасы.", options: { A: "1-Б; 2-А; 3-Ә", B: "1-А; 2-Ә; 3-Б", C: "1-Ә; 2-А; 3-Б", D: "1-Б; 2-Ә; 3-A" }, ans: "C" },
+          { n: 11, context: CONTEXT_11_15, q: "XVIII–XIX ғасырлардағы патша үкіметінің әкімшілік реформалары мен жарғыларының қабылдану реттілігін анықтаңыз:\n1. Кіші жүзде хандық биліктің жойылып, Шекаралық комиссияның құрылуы;\n2. «Орынбор қырғыздары туралы жарғының» қабылдануы;\n3. Далалық облыстарды басқару туралы «Жаңа ережеге» сәйкес Қазақ аумағының үш генерал-губернаторлыққа бөлінуі;\n4. «Сібір қырғыздары туралы жарғының» қабылдануы.", options: { A: "4, 2, 1, 3", B: "1, 4, 2, 3", C: "4, 1, 2, 3", D: "2, 4, 1, 3" }, ans: "A" },
+          { n: 12, context: CONTEXT_11_15, q: "Кестені және тарихи біліміңізді пайдаланып, ХІХ ғасырдың екінші жартысында орыс шаруаларын жаппай қоныстандыруға әсер еткен себепті анықтаңыз:", options: { A: "Шаруалар бүліншілігінің тууын болдырмау", B: "Ресейдің ішкі губернияларындағы жер тапшылығы және шаруалар толқуын болдырмау", C: "Ресейдің соғыстан кейінгі жағдайын жақсарту", D: "Бірінші орыс революциясын тұншықтыру" }, ans: "A" },
+          { n: 13, context: CONTEXT_11_15, q: "Кестені және тарихи біліміңізді пайдаланып, патша үкіметінің қазақ өлкесіне орыс шаруаларын қоныстандыру мақсатына тән дәйекті анықтаңыз:", options: { A: "көшпелі өмір салтын енгізу", B: "сенімді тірегін қалыптастыру", C: "мұсылманшылықты тарату", D: "көтерілістерді қолдап отыру" }, ans: "B" },
+          { n: 14, context: CONTEXT_11_15, q: "ХІХ ғасырдағы қоныстандыру саясатына қатысты дұрыс дәйектерді анықтаңыз:\nІ. Қазақстанға қоныс аудару жөнінде алғаш рет бастама көтеруші Жетісу әскери генерал-губернаторы Г.А. Колпаковский болды;\nІІ. 1891 жылғы Санкт-Петербург келісімшарты бойынша, ұйғырлар мен дүнгендер Жетісу облысына қоныс аударуға құқықты болды;\nІІІ. Қазақстанға қоныс аударғысы келген ұйғыр мен дүнген шаруалары әдетте ең алдымен жер көріп қайтушыларды жіберді;\nІV. Уақытша Ереже бойынша шаруалар барлық алым-салық түрлерін төлеу мен міндетті борыштарды атқарудан он бес жыл бойы босатылды.", options: { A: "IІ,ІV", B: "І, ІҮ", C: "І,ІІ", D: "І,ІІІ" }, ans: "B" },
+          { n: 15, context: CONTEXT_11_15, q: "Қоныстандыру саясатына қатысты шараларды хронологиялық ретімен орналастырыңыз:\nІ. Транссібір теміржол құрылысының салынуы;\nІІ. Шаруаларды басыбайлы езгіді ұстаудың жойылуы;\nІІІ. Ұйғыр мен дүнгендердің Жетісуға қоныс аударуы;\nІV. Жетісуға шаруаларды қоныстандыру туралы ереженің шығуы.", options: { A: "1,3,2,1", B: "2,4,3,1", C: "4,2,3,1", D: "2,4,1,3" }, ans: "B" },
+          { n: 16, context: CONTEXT_16_20, q: "Мәтінді пайдаланып, 1920-жылдардың соңында жазу саласында енгізілген өзгерісті анықтаңыз:", options: { A: "Кириллица әрпі енгізілді", B: "Таза араб әліпбиі енгізілді", C: "Төте жазуға көшірілді", D: "Латын әліпбиіне көшірілді" }, ans: "D" },
+          { n: 17, context: CONTEXT_16_20, q: "Мәтінді пайдаланып, А. Байтұрсынұлының әліпби саласында енгізген жаңалығын анықтаңыз:", options: { A: "Хрестоматияны жасап оны кирилицада жазды", B: "Қазақ тілін латын әліпбиіне негіздеді", C: "Латын әліпбиіне көшудің бастамашысы болды", D: "Араб әлібиі негізінде қазақ әліпбиін жетілдірді" }, ans: "D" },
+          { n: 18, context: CONTEXT_16_20, q: "Мәтінді пайдаланып, ХХ ғасырдың 20-жылдарында қыздарға арналған мектептер ашылған қалаларды анықтаңыз:", options: { A: "Павлодар, Екібастұз", B: "Атырау, Ақтау", C: "Қостанай, Қызылжар", D: "Алматы, Түркістан" }, ans: "D" },
+          { n: 19, context: CONTEXT_16_20, q: "Мәтінді пайдаланып, 1920-жылдары Қазақстанда білім беру ісінің дамуына кедергі келтірген жағдайды анықтаңыз:", options: { A: "Қалалардың, елді мекендердің аздығы", B: "Халық санының аздығы", C: "Табиғат байлықтарының тапшылығы", D: "Оқытушылардың тапшылығы" }, ans: "D" },
+          { n: 20, context: CONTEXT_16_20, q: "1920 жылдардағы оқулықтар мен авторын сәйкестендір:\n1. Алгебра, 2. Қазақ тілі 3. География 4. Қазақстан тарихы\nА) С. Асфендияров Ә) Ә. Бөкейхан; Б) Қ. Сәтбаев; В) А. Байтұрсынұлы", options: { A: "1-Б,2-В,3-А,4-Ә", B: "1-Б,2-Ә,3-В,4-А", C: "1-Б,2-В,3-Ә,4-А", D: "1-В,2-Б,3-Ә,4-А" }, ans: "C" }
         ]
       },
-{
-  id: 2,
-  title: "2-нұсқа",
-  questions: [
-    {
-      n: 1,
-      q: "XIX ғасырдағы қоныстандыру саясатына байланысты оқиғалардың хронологиялық реттілігін анықтаңыз:\nI. Ресей мен Қытай арасында Санкт-Петербург келісімі жасалды.\nII. Ресейде шаруаларды басыбайлы езгіде ұстау жойылды.\nIII. Жетісуға шаруалардың қоныс аударуы туралы уақытша ереже жасалды.",
-      options: { A: "III, II, I", B: "II, III, I", C: "I, III, II", D: "III, I, II" },
-      ans: "B"
-    },
-    {
-      n: 2,
-      q: "Оғыздарда ерекше артықшылыққа ие болды:",
-      options: { A: "үшоқ", B: "жүзоқ", C: "оноқ", D: "бозоқ" },
-      ans: "D"
-    },
-    {
-      n: 3,
-      q: "XIX ғ. Қазақстандағы жаппай қоныс аудару саясатына қатысты оқиғалардың хронологиялық реттілігін анықтаңыз:\n1. Ұйғырлар мен дүнгендер бір жылдың ішінде Жетісу облысының аумағына қоныс аударуға құқықты болды;\n2. Батыс Сібір Бас басқармасы шаруалардың аумағына өз беттерінше қоныс аударуға рұқсат етті;\n3. Қазақстанның солтүстік өңірін басып өтетін, Транссібір теміржолының құрылысы басталды;\n4. Г.А.Колпаковский басшылығымен «Жетісу шаруаларының қоныс аударуы туралы уақытша Ереже» жасалды.",
-      options: { A: "2, 4, 1, 3", B: "4, 2, 3, 1", C: "3, 1, 2, 4", D: "1, 3, 4, 2" },
-      ans: "A"
-    },
-    {
-      n: 4,
-      q: "Тарихи терминдерді олардың мағынасымен сәйкестендіріңіз:\n1. Бесжылдық жоспар; 2. Урбанизация; 3. Индустрияландыру.\nА. КСРО өнеркәсіптік әлеуетін қарқынды өрістету үдерісі;\nӘ. Қаланың өсуі және олардың қоғамдағы дамуындағы рөлінің артуы;\nБ. Кеңес өкіметінің 1928 жылдан бастап КСРО-ның әлеуметтік-экономикалық дамуын межелеген жоспарларының жалпылама атауы;",
-      options: { A: "1-Ә; 2-А; 3-Б", B: "1-Ә; 2-Б; 3-А", C: "1-Б; 2-Ә; 3-А", D: "1-Б; 2-А; 3-Ә" },
-      ans: "C"
-    },
-    {
-      n: 5,
-      q: "1911 жылы мұнай өндіріле бастаған кәсіпшілік:",
-      options: { A: "Доссор", B: "Қоңырат", C: "Зайсан", D: "Қарсақбай" },
-      ans: "A"
-    },
-    {
-      n: 6,
-      q: "Орталық Қазақстан аумағындағы қола дәуір сақ тайпалары:",
-      options: { A: "аримасптар", B: "массагеттер", C: "исседондар", D: "дахтар" },
-      ans: "C"
-    },
-    {
-      n: 7,
-      q: "XX ғасырдың 50-жылдары қатаң басып тасталған саяси тұтқындардың көтерілісі:",
-      options: { A: "Кеңгір", B: "Карлаг", C: "Алжир", D: "Сауыр" },
-      ans: "A"
-    },
-    {
-      n: 8,
-      q: "Оқиғалардың хронологиялық ретін анықтаңыз:\nI. Мауараннахрда Бұхара билеушісі шайбанилық Абдаллах басқарған мықты мемлекет құрылды;\nII. Қазақ хандығының тағына Жәнібектің ұрпақтары Мамашхан, Тахирхан, Бұйдашхан отырды;\nIII. Хақназар хан башқұрт пен ноғайлардың кейбір руларына билік етті;\nIV. Хақназар хан түркімендермен болған шайқаста көзге түсті.",
-      options: { A: "III, I, IV, II", B: "II, IV, III, I", C: "I, III, IV, II", D: "IV, II, III, I" },
-      ans: "B"
-    },
-    {
-      n: 9,
-      q: "Тәуке ханның мемлекеттің ішкі жағдайын нығайтып, күш-қуатын арттыру мақсатында атқарған жұмысы:",
-      options: {
-        A: "«Жетіжарғы» заңын енгізді",
-        B: "Егін шаруашылығын дамытты",
-        C: "Қытаймен сауда байланыс орнатты",
-        D: "Жоңғар хандығын жойды"
+      {
+        id: 2,
+        title: "2-нұсқа",
+        questions: [
+          { n: 1, q: "XIX ғасырдағы қоныстандыру саясатына байланысты оқиғалардың хронологиялық реттілігін анықтаңыз:\nI. Ресей мен Қытай арасында Санкт-Петербург келісімі жасалды.\nII. Ресейде шаруаларды басыбайлы езгіде ұстау жойылды.\nIII. Жетісуға шаруалардың қоныс аударуы туралы уақытша ереже жасалды.", options: { A: "III, II, I", B: "II, III, I", C: "I, III, II", D: "III, I, II" }, ans: "B" },
+          { n: 2, q: "Оғыздарда ерекше артықшылыққа ие болды:", options: { A: "үшоқ", B: "жүзоқ", C: "оноқ", D: "бозоқ" }, ans: "D" },
+          { n: 3, q: "XIX ғ. Қазақстандағы жаппай қоныс аудару саясатына қатысты оқиғалардың хронологиялық реттілігін анықтаңыз:\n1. Ұйғырлар мен дүнгендер бір жылдың ішінде Жетісу облысының аумағына қоныс аударуға құқықты болды;\n2. Батыс Сібір Бас басқармасы шаруалардың аумағына өз беттерінше қоныс аударуға рұқсат етті;\n3. Қазақстанның солтүстік өңірін басып өтетін, Транссібір теміржолының құрылысы басталды;\n4. Г.А.Колпаковский басшылығымен «Жетісу шаруаларының қоныс аударуы туралы уақытша Ереже» жасалды.", options: { A: "2, 4, 1, 3", B: "4, 2, 3, 1", C: "3, 1, 2, 4", D: "1, 3, 4, 2" }, ans: "A" },
+          { n: 4, q: "Тарихи терминдерді олардың мағынасымен сәйкестендіріңіз:\n1. Бесжылдық жоспар; 2. Урбанизация; 3. Индустрияландыру.\nА. КСРО өнеркәсіптік әлеуетін қарқынды өрістету үдерісі;\nӘ. Қаланың өсуі және олардың қоғамдағы дамуындағы рөлінің артуы;\nБ. Кеңес өкіметінің 1928 жылдан бастап КСРО-ның әлеуметтік-экономикалық дамуын межелеген жоспарларының жалпылама атауы;", options: { A: "1-Ә; 2-А; 3-Б", B: "1-Ә; 2-Б; 3-А", C: "1-Б; 2-Ә; 3-А", D: "1-Б; 2-А; 3-Ә" }, ans: "C" },
+          { n: 5, q: "1911 жылы мұнай өндіріле бастаған кәсіпшілік:", options: { A: "Доссор", B: "Қоңырат", C: "Зайсан", D: "Қарсақбай" }, ans: "A" },
+          { n: 6, q: "Орталық Қазақстан аумағындағы қола дәуір сақ тайпалары:", options: { A: "аримасптар", B: "массагеттер", C: "исседондар", D: "дахтар" }, ans: "C" },
+          { n: 7, q: "XX ғасырдың 50-жылдары қатаң басып тасталған саяси тұтқындардың көтерілісі:", options: { A: "Кеңгір", B: "Карлаг", C: "Алжир", D: "Сауыр" }, ans: "A" },
+          { n: 8, q: "Оқиғалардың хронологиялық ретін анықтаңыз:\nI. Мауараннахрда Бұхара билеушісі шайбанилық Абдаллах басқарған мықты мемлекет құрылды;\nII. Қазақ хандығының тағына Жәнібектің ұрпақтары Мамашхан, Тахирхан, Бұйдашхан отырды;\nIII. Хақназар хан башқұрт пен ноғайлардың кейбір руларына билік етті;\nIV. Хақназар хан түркімендермен болған шайқаста көзге түсті.", options: { A: "III, I, IV, II", B: "II, IV, III, I", C: "I, III, IV, II", D: "IV, II, III, I" }, ans: "B" },
+          { n: 9, q: "Тәуке ханның мемлекеттің ішкі жағдайын нығайтып, күш-қуатын арттыру мақсатында атқарған жұмысы:", options: { A: "«Жетіжарғы» заңын енгізді", B: "Егін шаруашылығын дамытты", C: "Қытаймен сауда байланыс орнатты", D: "Жоңғар хандығын жойды" }, ans: "A" },
+          { n: 10, q: "XX ғасырдың басындағы жәдитшілдік қозғалысының өкілдері жаңа әдістемелік мектептерге енгізу қажет деп тапқан ұсыныс:", options: { A: "Оқытуды тек араб, татар тілдерінде жүргізу", B: "Барлық пәндерді міндетті түрде орыс тілінде оқыту", C: "География, тарих, жаратылыстану сияқты пәндерді енгізу", D: "Діни негіздегі пәндердің санын көбейту" }, ans: "C" },
+          { n: 11, q: "Картаны пайдаланып, Қазақстанда VI–XII ғасырларда қалалардың басым көпшілігі шоғырланған өңірлерді анықтаңыз:", options: { A: "Оңтүстік және оңтүстік-шығыс", B: "Солтүстік және батыс", C: "Солтүстік-шығыс және орталық", D: "Солтүстік-батыс және орталығы" }, ans: "A" },
+          { n: 12, q: "Картаны пайдаланып, Қазақстанның оңтүстік-шығысында орналасқан орта ғасырлық қаланы анықтаңыз:", options: { A: "Жаңакент", B: "Сауран", C: "Отырар", D: "Талғар" }, ans: "D" },
+          { n: 13, q: "Картаны және тарих білімдерді пайдаланып, ортағасырларда Сығанақ, Сауран қалалары орналасқан өңірлерді анықтаңыз:", options: { A: "Батыс Жетісу", B: "Сырдария бойы", C: "Шу, Талас алқабы", D: "Шығыс Түркістан" }, ans: "B" },
+          { n: 14, q: "Картаны және тарих білімдерді пайдаланып, VI–XII ғасырларда Оңтүстік және оңтүстік-шығыс Қазақстанда қала мәдениетінің дамуына әсер еткен факторды анықтаңыз:", options: { A: "Қарақытайлардың қоныстануы", B: "Халықтардың ұлы қоныс аударуы", C: "Моңғол шапқыншылығы", D: "Ұлы Жібек жолының жандануы" }, ans: "D" },
+          { n: 15, q: "Картаны және тарих білімдерді пайдаланып, ортағасырлардағы қала мәдениетіне қатысты дұрыс дәйекті анықтаңыз:\nI. Қалалардың дамуына қидандар шапқыншылығы әсер етті;\nII. Ұлы Жібек жолы қала мәдениетінің дамуына өз әсерін тигізді;\nIII. Қалалар негізінен Қазақстанның солтүстік өңірінде шоғырланды;\nIV. Отырар, Испиджаб, Тараз ортағасырлық ірі қалалар болды.", options: { A: "II, III", B: "II, IV", C: "I, IV", D: "I, III" }, ans: "B" },
+          { n: 16, context: "«Қазақстанның өнеркәсіп орталықтарындағы жұмысшылар толқулары (1905–1907 жж.) ...»", q: "(Мәтіні бос — A нұсқасы дұрыс жауап болып саналады)", options: { A: "A нұсқасы", B: "B нұсқасы", C: "C нұсқасы", D: "D нұсқасы" }, ans: "A", alwaysCorrect: true },
+          { n: 17, context: "«Қазақстанның өнеркәсіп орталықтарындағы жұмысшылар толқулары (1905–1907 жж.) ... 1905 жылдың 15 қарашасында Қарқаралыда митингі болып...»", q: "Қарашада митинг болған қаланы анықтаңыз:", options: { A: "Шалқар", B: "Қарқаралы", C: "Семей", D: "Ақмола" }, ans: "B" },
+          { n: 18, context: "«Қазақстанның өнеркәсіп орталықтарындағы жұмысшылар толқулары (1905–1907 жж.) ...»", q: "Мәтінді және тарихи білімдерді пайдаланып, 1900 жылғы Ертіс аймағындағы ереуілдің басты талаптарының мазмұнын анықтаңыз:", options: { A: "Ұлт-азаттық", B: "Экономикалық", C: "Идеологиялық", D: "Саяси" }, ans: "B" },
+          { n: 19, context: "«Қазақстанның өнеркәсіп орталықтарындағы жұмысшылар толқулары (1905–1907 жж.) ...»", q: "Мәтінді және тарихи білімді пайдаланып, Успен кенішіндегі ереуілдің нәтижесін анықтаңыз:", options: { A: "Қырғыз социалистік партиясы құрылды", B: "Халық еркіндігі партиясы құрылды", C: "Капиталға қарсы орыс-қырғыз одағы құрылды", D: "Қара жүздіктер одағы құрылды" }, ans: "C" },
+          { n: 20, context: "«Қазақстанның өнеркәсіп орталықтарындағы жұмысшылар толқулары (1905–1907 жж.) ...»", q: "Мәтінді және тарихи білімді пайдаланып, 1905–1907 жылдары болған ереуілдердің хронологиялық реттілігін анықтаңыз:\nI. Успен мыс кеніші;\nII. Орынбор-Ташкент темір жолшылары;\nIII. Ертіс аймағының кеншілері.", options: { A: "II, III, I", B: "II, I, III", C: "III, I, II", D: "I, II, III" }, ans: "D" }
+        ]
       },
-      ans: "A"
-    },
-    {
-      n: 10,
-      q: "XX ғасырдың басындағы жәдитшілдік қозғалысының өкілдері жаңа әдістемелік мектептерге енгізу қажет деп тапқан ұсыныс:",
-      options: {
-        A: "Оқытуды тек араб, татар тілдерінде жүргізу",
-        B: "Барлық пәндерді міндетті түрде орыс тілінде оқыту",
-        C: "География, тарих, жаратылыстану сияқты пәндерді енгізу",
-        D: "Діни негіздегі пәндердің санын көбейту"
-      },
-      ans: "C"
-    },
-    {
-      n: 11,
-      q: "Картаны пайдаланып, Қазақстанда VI–XII ғасырларда қалалардың басым көпшілігі шоғырланған өңірлерді анықтаңыз:",
-      options: {
-        A: "Оңтүстік және оңтүстік-шығыс",
-        B: "Солтүстік және батыс",
-        C: "Солтүстік-шығыс және орталық",
-        D: "Солтүстік-батыс және орталығы"
-      },
-      ans: "A"
-    },
-    {
-      n: 12,
-      q: "Картаны пайдаланып, Қазақстанның оңтүстік-шығысында орналасқан орта ғасырлық қаланы анықтаңыз:",
-      options: { A: "Жаңакент", B: "Сауран", C: "Отырар", D: "Талғар" },
-      ans: "D"
-    },
-    {
-      n: 13,
-      q: "Картаны және тарих білімдерді пайдаланып, ортағасырларда Сығанақ, Сауран қалалары орналасқан өңірлерді анықтаңыз:",
-      options: { A: "Батыс Жетісу", B: "Сырдария бойы", C: "Шу, Талас алқабы", D: "Шығыс Түркістан" },
-      ans: "B"
-    },
-    {
-      n: 14,
-      q: "Картаны және тарих білімдерді пайдаланып, VI–XII ғасырларда Оңтүстік және оңтүстік-шығыс Қазақстанда қала мәдениетінің дамуына әсер еткен факторды анықтаңыз:",
-      options: {
-        A: "Қарақытайлардың қоныстануы",
-        B: "Халықтардың ұлы қоныс аударуы",
-        C: "Моңғол шапқыншылығы",
-        D: "Ұлы Жібек жолының жандануы"
-      },
-      ans: "D"
-    },
-    {
-      n: 15,
-      q: "Картаны және тарих білімдерді пайдаланып, ортағасырлардағы қала мәдениетіне қатысты дұрыс дәйекті анықтаңыз:\nI. Қалалардың дамуына қидандар шапқыншылығы әсер етті;\nII. Ұлы Жібек жолы қала мәдениетінің дамуына өз әсерін тигізді;\nIII. Қалалар негізінен Қазақстанның солтүстік өңірінде шоғырланды;\nIV. Отырар, Испиджаб, Тараз ортағасырлық ірі қалалар болды.",
-      options: { A: "II, III", B: "II, IV", C: "I, IV", D: "I, III" },
-      ans: "B"
-    },
-    {
-      n: 16,
-      context: "«Қазақстанның өнеркәсіп орталықтарындағы жұмысшылар толқулары (1905–1907 жж.) өлкеде жергілікті билік өкілдерінің, капиталистердің озбырлығына қарсы жұмысшылар мен шаруалардың және де басқа топ өкілдерінің ұйымдаспаған бас көтерулері болды. Жалпыресейлік қаңтар-ақпан ереуілдеріне Орал, Перовск, Түркістан, Шалқар және т.б. қалалардағы теміржол деполарының жұмысшылары белсене қатысты. Революцияның ауқымынан сескенген патша 1905 жылдың 17 қазанында манифест жариялап, демократиялық бостандықтарды беруге уәде берді және Мемлекеттік Думаны шақыруға рұқсат етті. 1905 жылдың 15 қарашасында Қарқаралыда митингі болып, ұйымдастырушылар кейбір шенеуніктерді жұмыстан қуу немесе басқа жерге ауыстыруға ықпал етті. Қарқаралы митингісіне қатысушылар кейін қудаланып, ұйымдастырушысы Ж.Ақбаев Якутияға жер аударылды...»",
-      q: "16. (Мәтіні бос — A Нұсқасы  дұрыс жауап болып саналады)",
-      options: { A: "A нұсқасы", B: "B нұсқасы", C: "C нұсқасы", D: "D нұсқасы" },
-      ans: "A",
-    },
-    {
-      n: 17,
-      context: "«Қазақстанның өнеркәсіп орталықтарындағы жұмысшылар толқулары (1905–1907 жж.) ... 1905 жылдың 15 қарашасында Қарқаралыда митингі болып...»",
-      q: "Қарашада митинг болған қаланы анықтаңыз:",
-      options: { A: "Шалқар", B: "Қарқаралы", C: "Семей", D: "Ақмола" },
-      ans: "B"
-    },
-    {
-      n: 18,
-      context: "«Қазақстанның өнеркәсіп орталықтарындағы жұмысшылар толқулары (1905–1907 жж.) ...»",
-      q: "Мәтінді және тарихи білімдерді пайдаланып, 1900 жылғы Ертіс аймағындағы ереуілдің басты талаптарының мазмұнын анықтаңыз:",
-      options: { A: "Ұлт-азаттық", B: "Экономикалық", C: "Идеологиялық", D: "Саяси" },
-      ans: "B"
-    },
-    {
-      n: 19,
-      context: "«Қазақстанның өнеркәсіп орталықтарындағы жұмысшылар толқулары (1905–1907 жж.) ...»",
-      q: "Мәтінді және тарихи білімді пайдаланып, Успен кенішіндегі ереуілдің нәтижесін анықтаңыз:",
-      options: {
-        A: "Қырғыз социалистік партиясы құрылды",
-        B: "Халық еркіндігі партиясы құрылды",
-        C: "Капиталға қарсы орыс-қырғыз одағы құрылды",
-        D: "Қара жүздіктер одағы құрылды"
-      },
-      ans: "C"
-    },
-    {
-      n: 20,
-      context: "«Қазақстанның өнеркәсіп орталықтарындағы жұмысшылар толқулары (1905–1907 жж.) ...»",
-      q: "Мәтінді және тарихи білімді пайдаланып, 1905–1907 жылдары болған ереуілдердің хронологиялық реттілігін анықтаңыз:\nI. Успен мыс кеніші;\nII. Орынбор-Ташкент темір жолшылары;\nIII. Ертіс аймағының кеншілері.",
-      options: { A: "II, III, I", B: "II, I, III", C: "III, I, II", D: "I, II, III" },
-      ans: "D"
+      {
+        id: 3,
+        title: "3-нұсқа",
+        questions: [
+          { n: 1, q: "ХХ ғасырдың екінші жартысында Қазақстанда қоғамдық ғылымдардың дамуына тән жағдай.", options: { A: "Идеологиялық қысым аясында жұмыс істеді", B: "Ұлттық құндылықтарды көбірек зерттеді", C: "Ғылыми зерттеуде көптеген мүмкіндікке ие болды", D: "Шынайы зерттеулер бойынша жетістікке жетті" }, ans: "A" },
+          { n: 2, q: "XVIII ғасырдың 30–40 жылдары Жоғары Жайық бекінісінен Звериноголовская бекінісіне дейін салынған шептің атауы:", options: { A: "Жайық", B: "Үй", C: "Жоғары Жайық", D: "Горькая" }, ans: "B" },
+          { n: 3, q: "ХХ ғасырдың 20–30 жылдарындағы Қазақстандағы қоғамдық қайраткерлерді олардың көтерген мәселелерімен сәйкестендіріңіз.\n1. Ф.И. Голощекин\n2. С. Садуақасов\n3. М. Тынышбаев\nА. Өңдеуші және жеңіл өнеркәсіпті дамытуды, республиканы шикізат көзіне айналдыруға қарсылық білдірді;\nБ. Өлкеде «Кіші Қазанды» ұйымдастырып, ауылдарды кеңестендіруді ұсынды;\nВ. Түркістан–Сібір теміржолы құрылысына байланысты мәселелерді көтерді.", options: { A: "1–Б, 2–В, 3–А", B: "1–А, 2–Б, 3–В", C: "1–В, 2–А, 3–Б", D: "1–Б, 2–А, 3–В" }, ans: "D" },
+          { n: 4, q: "Жанқожа Нұрмұхамедұлына қатысты дұрыс дәйекті анықтаңыз:\nI. Хиуа бекінісі Жаңа қалаға шабуыл жасады;\nII. Кіші жүздің беріш руының батыры әрі биі болды;\nIII. Хиуаға қарсы Арынғазы ханның ісін жалғастырды;\nIV. Соңында патша үкіметімен бейбіт келісімге келді.", options: { A: "I, II", B: "I, III", C: "II, IV", D: "I, IV" }, ans: "B" },
+          { n: 5, q: "Қасым ханға қатысты дұрыс дәйекті анықтаңыз:\nI. XVI ғ. басында Қасым хан Сырдария бойындағы қалалар үшін күрес жүргізді. 1513 ж. Сайрамды алды;\nII. Қасым хан тұсында Ноғай ордасының Жетісу аумағы Қазақ хандығының территориясына қосылды;\nIII. 1508 ж. қартайған Бұрындықты Самарқанға шығарып салғаннан кейін ғана Қасым билікті өз қолына алды;\nIV. Қасым – Керейдің үлкен ұлы.", options: { A: "I", B: "I, IV", C: "I, III", D: "II, IV" }, ans: "A" },
+          { n: 6, q: "Ноғай Ордасын тәуелсіз мемлекет ретінде қалыптастырған билеуші:", options: { A: "Едіге", B: "Қасым", C: "Нұраддин", D: "Ибақ" }, ans: "A" },
+          { n: 7, q: "Үйсіндердегі жоғары билік иесі:", options: { A: "Тұлы", B: "гуньмо", C: "шанью", D: "хан" }, ans: "B" },
+          { n: 8, q: "1906 жылы I Мемлекеттік Думаға Торғай облысынан сайланған депутат:", options: { A: "А. Бірімжанов", B: "Ә. Бөкейхан", C: "С. Жантөрин", D: "Б. Қаратаев" }, ans: "A" },
+          { n: 9, q: "XVIII ғасырдың 40–80 жылдары орын алған оқиғаларға қатысты дұрыс дәйектерді анықтаңыз:\nI. 1779 ж. қазақ жасақтары Қытай әскеріне қарсы Жоңғарияның ішкі бөлігіне терең бойлап кірді;\nII. XVIII ғ. 40-жылдары Жоңғарияны Қытай әскері түгелдей бағындырып алады;\nIII. 1761 ж. Қытай өзінің Жоңғариядағы жағдайын нығайту үшін Жаңа шеп аймағын құрды;\nIV. Әмірсана Ресей мемлекетінің қамқорлығына үміт артып, Сібірге қашып баруға мәжбүр болды.", options: { A: "I, IV", B: "I, III", C: "III, IV", D: "II, III" }, ans: "C" },
+          { n: 10, q: "ХХ ғасырдың 80 жылдары орын алған Желтоқсан оқиғасының сипаты:", options: { A: "Бейбіт, ұлтшылдық және азаттық", B: "Тәуелсіздік үшін күрес", C: "Антифеодалдық, антиимпериялық", D: "Бейбіт, саяси және ұлт-азаттық" }, ans: "D" },
+          { n: 11, q: "Сызбаны және тарихи біліміңізді пайдаланып, Ноғай Ордасының орталығы Сарайшық қаласының орналасқан аумағын анықтаңыз.", options: { A: "Жайықтың төменгі ағысы", B: "Ертіс өзенінің шығысы", C: "Сырдарияның орта ағысы", D: "Балқаш көлінің маңы" }, ans: "A" },
+          { n: 12, q: "Сызбаны және тарихи біліміңізді пайдаланып, Ноғай Ордасының негізгі тұрғындарын анықтаңыз.", options: { A: "қыпшақтар", B: "қидандар", C: "маңғыттар", D: "керейлер" }, ans: "C" },
+          { n: 13, q: "Сызбаны және тарихи біліміңізді пайдаланып, Ноғай Ордасының билеушілерін оларға қатысты тарихи оқиғамен сәйкестендіріңіз.\n1. Ноғай; 2. Едіге; 3. Нұраддин.\nА. Ноғай Ордасы тәуелсіз мемлекет ретінде қалыптаса бастады;\nБ. Атауы Алтын Орда әскербасының есімімен байланысты болды;\nВ. Ноғай Ордасы Алтын Ордадан түпкілікті түрде оқшауланды.", options: { A: "1–А, 2–Б, 3–В", B: "1–Б, 2–А, 3–В", C: "1–В, 2–А, 3–Б", D: "1–В, 2–Б, 3–А" }, ans: "B" },
+          { n: 14, q: "Сызбаны және тарихи біліміңізді пайдаланып, XVI ғасырдың басындағы Ноғай Ордасының саяси тарихи жағдайын анықтаңыз.", options: { A: "Ноғай Ордасында құлдырау кезеңінің басталуы", B: "«Өзбектер» еліне қарай қоныстануы", C: "Алтын Ордадан түпкілікті оқшаулануы", D: "Қазақ хандығының күшеюі кезінде тәуелсіз мемлекет ретінде қалыптасуы" }, ans: "A" },
+          { n: 15, q: "Сызбаны және тарихи біліміңізді пайдаланып, Ноғай Ордасы тарихына қатысты дұрыс дәйектерді анықтаңыз.\nI. Нұраддин хан өлгеннен кейін мемлекетте тайбұға әулеті басымдыққа ие болды;\nII. Орда бірнеше ұлыстардан тұрды, ұлыс басында мырзалар тұрды;\nIII. XVI ғ. соңында орыс әскері Ноғайдың соңғы ханы Ибақты жеңіліске ұшыратты;\nIV. Ш. Уәлиханов ноғайлармен қазақтарды «екі туысқан Орда» деп атады.", options: { A: "II, III", B: "I, IV", C: "I, III", D: "II, IV" }, ans: "D" },
+          { n: 16, context: "«Бұланты, Білеуті өзендері аралығындағы Қарасиыр деп аталған кеңжазықта біріккен қазақ жасағы жоңғарларға ойсырата соққы берді...»", q: "Мәтінді және тарихи біліміңізді пайдаланып, қазақ жасағының сардарбегі (бас сардары) болып сайланған батырды анықтаңыз.", options: { A: "Бөгенбай", B: "Малайсары", C: "Қарасай", D: "Наурызбай" }, ans: "A" },
+          { n: 17, context: "«Бұланты, Білеуті өзендері аралығындағы Қарасиыр деп аталған кеңжазықта біріккен қазақ жасағы жоңғарларға ойсырата соққы берді...»", q: "Мәтінді және тарихи біліміңізді пайдаланып, жоңғарларға қарсы қазақтың әскерінің бас қолбасшысы болып сайланған тұлғаны анықтаңыз.", options: { A: "Абылай", B: "Әбілқайыр", C: "Бөгенбай", D: "Қабанбай" }, ans: "B" },
+          { n: 18, context: "«Бұланты, Білеуті өзендері аралығындағы Қарасиыр деп аталған кеңжазықта біріккен қазақ жасағы жоңғарларға ойсырата соққы берді...»", q: "Мәтінді және тарихи біліміңізді пайдаланып, жоңғарларға қарсы күрескен қазақ батырларын анықтаңыз:\n1. Тайлақ; 2. Исатай; 3. Малайсары; 4. Боламан; 5. Райымбек", options: { A: "1, 2", B: "2, 4", C: "3, 4", D: "3, 5" }, ans: "D" },
+          { n: 19, context: "«Бұланты, Білеуті өзендері аралығындағы Қарасиыр деп аталған кеңжазықта біріккен қазақ жасағы жоңғарларға ойсырата соққы берді...»", q: "Сәйкестендіріңіз: (сұрақ берілмеген; А нұсқасы дұрыс жауап болып табылады)", options: { A: "А нұсқасы дұрыс жауап болып табылады", B: "В нұсқасы", C: "С нұсқасы", D: "D нұсқасы" }, ans: "A", alwaysCorrect: true },
+          { n: 20, context: "«Бұланты, Білеуті өзендері аралығындағы Қарасиыр деп аталған кеңжазықта біріккен қазақ жасағы жоңғарларға ойсырата соққы берді...»", q: "Мәтінді және тарихи біліміңізді пайдаланып, тарихи оқиғалардың хронологиялық ретін анықтаңыз:\n1. Шақшақұлы Жәнібектің Қорғалжын көлі маңындағы жеңісі\n2. Балқаш көлінің оңтүстігіндегі Итішпес деген жерде өткен шайқас\n3. Бұланты, Білеуті өзендері аралығындағы Қарасиыр жеріндегі шайқас\n4. Әбілқайыр әскерінің Түркістан қаласын жаудан қайтарып алуы", options: { A: "4, 1, 3, 2", B: "4, 3, 1, 2", C: "4, 1, 2, 3", D: "4, 2, 1, 3" }, ans: "A" }
+        ]
+      }
+    ];
+
+    const STORAGE_KEY = "kt_kantar_state_v1";
+    const TEST_LIMIT_SEC = 20 * 60;
+
+    let state = loadState();
+    let activeVariantId = 1;
+    let testAnswers = {};
+    let testIndex = 0;
+    let testSubmitted = false;
+    let testPaused = false;
+    let remainingSec = TEST_LIMIT_SEC;
+    let timerHandle = null;
+    let studyIndex = 0;
+
+    function defaultState() {
+      return {
+        memorized: {}, // { "1-1": "known" | "unknown" }
+        best: {},      // { "1": 18 }
+        notebook: []   // [ { vId, n } ]
+      };
     }
-  ]
-},
-    {
-      id: 3,
-      title: "3-нұсқа",
-      questions: [
-        {
-          n: 1,
-          q: "ХХ ғасырдың екінші жартысында Қазақстанда қоғамдық ғылымдардың дамуына тән жағдай.",
-          options: {
-            A: "Идеологиялық қысым аясында жұмыс істеді",
-            B: "Ұлттық құндылықтарды көбірек зерттеді",
-            C: "Ғылыми зерттеуде көптеген мүмкіндікке ие болды",
-            D: "Шынайы зерттеулер бойынша жетістікке жетті"
-          },
-          ans: "A"
-        },
-        {
-          n: 2,
-          q: "XVIII ғасырдың 30–40 жылдары Жоғары Жайық бекінісінен Звериноголовская бекінісіне дейін салынған шептің атауы:",
-          options: {
-            A: "Жайық",
-            B: "Үй",
-            C: "Жоғары Жайық",
-            D: "Горькая"
-          },
-          ans: "B"
-        },
-        {
-          n: 3,
-          q: "ХХ ғасырдың 20–30 жылдарындағы Қазақстандағы қоғамдық қайраткерлерді олардың көтерген мәселелерімен сәйкестендіріңіз.\n1. Ф.И. Голощекин\n2. С. Садуақасов\n3. М. Тынышбаев\nА. Өңдеуші және жеңіл өнеркәсіпті дамытуды, республиканы шикізат көзіне айналдыруға қарсылық білдірді;\nБ. Өлкеде «Кіші Қазанды» ұйымдастырып, ауылдарды кеңестендіруді ұсынды;\nВ. Түркістан–Сібір теміржолы құрылысына байланысты мәселелерді көтерді.",
-          options: {
-            A: "1–Б, 2–В, 3–А",
-            B: "1–А, 2–Б, 3–В",
-            C: "1–В, 2–А, 3–Б",
-            D: "1–Б, 2–А, 3–В"
-          },
-          ans: "D"
-        },
-        {
-          n: 4,
-          q: "Жанқожа Нұрмұхамедұлына қатысты дұрыс дәйекті анықтаңыз:\nI. Хиуа бекінісі Жаңа қалаға шабуыл жасады;\nII. Кіші жүздің беріш руының батыры әрі биі болды;\nIII. Хиуаға қарсы Арынғазы ханның ісін жалғастырды;\nIV. Соңында патша үкіметімен бейбіт келісімге келді.",
-          options: {
-            A: "I, II",
-            B: "I, III",
-            C: "II, IV",
-            D: "I, IV"
-          },
-          ans: "B"
-        },
-        {
-          n: 5,
-          q: "Қасым ханға қатысты дұрыс дәйекті анықтаңыз:\nI. XVI ғ. басында Қасым хан Сырдария бойындағы қалалар үшін күрес жүргізді. 1513 ж. Сайрамды алды;\nII. Қасым хан тұсында Ноғай ордасының Жетісу аумағы Қазақ хандығының территориясына қосылды;\nIII. 1508 ж. қартайған Бұрындықты Самарқанға шығарып салғаннан кейін ғана Қасым билікті өз қолына алды;\nIV. Қасым – Керейдің үлкен ұлы.\nXV ғ. соңы – XVI ғ. басындағы Қазақ хандығын нығайту кезеңінде билік етті.",
-          options: {
-            A: "I",
-            B: "I, IV",
-            C: "I, III",
-            D: "II, IV"
-          },
-          ans: "A"
-        },
-        {
-          n: 6,
-          q: "Ноғай Ордасын тәуелсіз мемлекет ретінде қалыптастырған билеуші:",
-          options: {
-            A: "Едіге",
-            B: "Қасым",
-            C: "Нұраддин",
-            D: "Ибақ"
-          },
-          ans: "A"
-        },
-        {
-          n: 7,
-          q: "Үйсіндердегі жоғары билік иесі:",
-          options: {
-            A: "Тұлы",
-            B: "гуньмо",
-            C: "шанью",
-            D: "хан"
-          },
-          ans: "B"
-        },
-        {
-          n: 8,
-          q: "1906 жылы I Мемлекеттік Думаға Торғай облысынан сайланған депутат:",
-          options: {
-            A: "А. Бірімжанов",
-            B: "Ә. Бөкейхан",
-            C: "С. Жантөрин",
-            D: "Б. Қаратаев"
-          },
-          ans: "A"
-        },
-        {
-          n: 9,
-          q: "XVIII ғасырдың 40–80 жылдары орын алған оқиғаларға қатысты дұрыс дәйектерді анықтаңыз:\nI. 1779 ж. қазақ жасақтары Қытай әскеріне қарсы Жоңғарияның ішкі бөлігіне терең бойлап кірді;\nII. XVIII ғ. 40-жылдары Жоңғарияны Қытай әскері түгелдей бағындырып алады;\nIII. 1761 ж. Қытай өзінің Жоңғариядағы жағдайын нығайту үшін Жаңа шеп аймағын құрды;\nIV. Әмірсана Ресей мемлекетінің қамқорлығына үміт артып, Сібірге қашып баруға мәжбүр болды.",
-          options: {
-            A: "I, IV",
-            B: "I, III",
-            C: "III, IV",
-            D: "II, III"
-          },
-          ans: "C"
-        },
-        {
-          n: 10,
-          q: "ХХ ғасырдың 80 жылдары орын алған Желтоқсан оқиғасының сипаты:",
-          options: {
-            A: "Бейбіт, ұлтшылдық және азаттық",
-            B: "Тәуелсіздік үшін күрес",
-            C: "Антифеодалдық, антиимпериялық",
-            D: "Бейбіт, саяси және ұлт-азаттық"
-          },
-          ans: "D"
-        },
-        {
-          n: 11,
-          q: "Сызбаны және тарихи біліміңізді пайдаланып, Ноғай Ордасының орталығы Сарайшық қаласының орналасқан аумағын анықтаңыз.",
-          options: {
-            A: "Жайықтың төменгі ағысы",
-            B: "Ертіс өзенінің шығысы",
-            C: "Сырдарияның орта ағысы",
-            D: "Балқаш көлінің маңы"
-          },
-          ans: "A"
-        },
-        {
-          n: 12,
-          q: "Сызбаны және тарихи біліміңізді пайдаланып, Ноғай Ордасының негізгі тұрғындарын анықтаңыз.",
-          options: {
-            A: "қыпшақтар",
-            B: "қидандар",
-            C: "маңғыттар",
-            D: "керейлер"
-          },
-          ans: "C"
-        },
-        {
-          n: 13,
-          q: "Сызбаны және тарихи біліміңізді пайдаланып, Ноғай Ордасының билеушілерін оларға қатысты тарихи оқиғамен сәйкестендіріңіз.\n1. Ноғай\n2. Едіге\n3. Нұраддин\nА. Ноғай Ордасы тәуелсіз мемлекет ретінде қалыптаса бастады;\nБ. Атауы Алтын Орда әскербасының есімімен байланысты болды;\nВ. Ноғай Ордасы Алтын Ордадан түпкілікті түрде оқшауланды.",
-          options: {
-            A: "1–А, 2–Б, 3–В",
-            B: "1–Б, 2–А, 3–В",
-            C: "1–В, 2–А, 3–Б",
-            D: "1–В, 2–Б, 3–А"
-          },
-          ans: "B"
-        },
-        {
-          n: 14,
-          q: "Сызбаны және тарихи біліміңізді пайдаланып, XVI ғасырдың басындағы Ноғай Ордасының саяси тарихи жағдайын анықтаңыз.",
-          options: {
-            A: "Ноғай Ордасында құлдырау кезеңінің басталуы",
-            B: "«Өзбектер» еліне қарай қоныстануы",
-            C: "Алтын Ордадан түпкілікті оқшаулануы",
-            D: "Қазақ хандығының күшеюі кезінде тәуелсіз мемлекет ретінде қалыптасуы"
-          },
-          ans: "A"
-        },
-        {
-          n: 15,
-          q: "Сызбаны және тарихи біліміңізді пайдаланып, Ноғай Ордасы тарихына қатысты дұрыс дәйектерді анықтаңыз.\nI. Нұраддин хан өлгеннен кейін мемлекетте тайбұға әулеті басымдыққа ие болды;\nII. Орда бірнеше ұлыстардан тұрды, ұлыс басында мырзалар тұрды;\nIII. XVI ғ. соңында орыс әскері Ноғайдың соңғы ханы Ибақты жеңіліске ұшыратты;\nIV. Ш. Уәлиханов ноғайлармен қазақтарды «екі туысқан Орда» деп атады.",
-          options: {
-            A: "II, III",
-            B: "I, IV",
-            C: "I, III",
-            D: "II, IV"
-          },
-          ans: "D"
-        },
-        {
-          n: 16,
-          context: "«Бұланты, Білеуті өзендері аралығындағы Қарасиыр деп аталған кеңжазықта біріккен қазақ жасағы жоңғарларға ойсырата соққы берді. Біріккен қазақ қолының жоңғар басқыншылығына қарсы 100 жылдық азаттық соғысында бетбұрыс жасаған ең үлкен жеңісі – Аңырақай шайқасы болды. Шайқас ....көктемінде Балқаш көлінің оңтүстігіндегі Итішпес деген жерде өткен».",
-          q: "Мәтінді және тарихи біліміңізді пайдаланып, қазақ жасағының сардарбегі (бас сардары) болып сайланған батырды анықтаңыз.",
-          options: {
-            A: "Бөгенбай",
-            B: "Малайсары",
-            C: "Қарасай",
-            D: "Наурызбай"
-          },
-          ans: "A"
-        },
-        {
-          n: 17,
-          context: "«Бұланты, Білеуті өзендері аралығындағы Қарасиыр деп аталған кеңжазықта біріккен қазақ жасағы жоңғарларға ойсырата соққы берді. Біріккен қазақ қолының жоңғар басқыншылығына қарсы 100 жылдық азаттық соғысында бетбұрыс жасаған ең үлкен жеңісі – Аңырақай шайқасы болды. Шайқас ....көктемінде Балқаш көлінің оңтүстігіндегі Итішпес деген жерде өткен».",
-          q: "Мәтінді және тарихи біліміңізді пайдаланып, жоңғарларға қарсы қазақтың әскерінің бас қолбасшысы болып сайланған тұлғаны анықтаңыз.",
-          options: {
-            A: "Абылай",
-            B: "Әбілқайыр",
-            C: "Бөгенбай",
-            D: "Қабанбай"
-          },
-          ans: "B"
-        },
-        {
-          n: 18,
-          context: "«Бұланты, Білеуті өзендері аралығындағы Қарасиыр деп аталған кеңжазықта біріккен қазақ жасағы жоңғарларға ойсырата соққы берді. Біріккен қазақ қолының жоңғар басқыншылығына қарсы 100 жылдық азаттық соғысында бетбұрыс жасаған ең үлкен жеңісі – Аңырақай шайқасы болды. Шайқас ....көктемінде Балқаш көлінің оңтүстігіндегі Итішпес деген жерде өткен».",
-          q: "Мәтінді және тарихи біліміңізді пайдаланып, жоңғарларға қарсы күрескен қазақ батырларын анықтаңыз:\n1. Тайлақ\n2. Исатай\n3. Малайсары\n4. Боламан\n5. Райымбек",
-          options: {
-            A: "1, 2",
-            B: "2, 4",
-            C: "3, 4",
-            D: "3, 5"
-          },
-          ans: "D"
-        },
-        {
-          n: 19,
-          context: "«Бұланты, Білеуті өзендері аралығындағы Қарасиыр деп аталған кеңжазықта біріккен қазақ жасағы жоңғарларға ойсырата соққы берді. Біріккен қазақ қолының жоңғар басқыншылығына қарсы 100 жылдық азаттық соғысында бетбұрыс жасаған ең үлкен жеңісі – Аңырақай шайқасы болды. Шайқас ....көктемінде Балқаш көлінің оңтүстігіндегі Итішпес деген жерде өткен».",
-          q: "Сәйкестендіріңіз: (сұрақ берілмеген; А нұсқасы дұрыс жауап болып табылады)",
-          options: {
-            A: "А нұсқасы",
-            B: "В нұсқасы",
-            C: "С нұсқасы",
-            D: "D нұсқасы"
-          },
-          ans: "A",
-        },
-        {
-          n: 20,
-          context: "«Бұланты, Білеуті өзендері аралығындағы Қарасиыр деп аталған кеңжазықта біріккен қазақ жасағы жоңғарларға ойсырата соққы берді. Біріккен қазақ қолының жоңғар басқыншылығына қарсы 100 жылдық азаттық соғысында бетбұрыс жасаған ең үлкен жеңісі – Аңырақай шайқасы болды. Шайқас ....көктемінде Балқаш көлінің оңтүстігіндегі Итішпес деген жерде өткен».",
-          q: "Мәтінді және тарихи біліміңізді пайдаланып, тарихи оқиғалардың хронологиялық ретін анықтаңыз:\n1. Шақшақұлы Жәнібектің Қорғалжын көлі маңындағы жеңісі\n2. Балқаш көлінің оңтүстігіндегі Итішпес деген жерде өткен шайқас\n3. Бұланты, Білеуті өзендері аралығындағы Қарасиыр жеріндегі шайқас\n4. Әбілқайыр әскерінің Түркістан қаласын жаудан қайтарып алуы",
-          options: {
-            A: "4, 1, 3, 2",
-            B: "4, 3, 1, 2",
-            C: "4, 1, 2, 3",
-            D: "4, 2, 1, 3"
-          },
-          ans: "A"
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? { ...defaultState(), ...JSON.parse(raw) } : defaultState();
+      } catch (e) {
+        return defaultState();
+      }
+    }
+
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+    }
+
+    const $ = (id) => document.getElementById(id);
+    const views = ["homeView", "variantView", "testView", "studyView", "resultView", "notebookView"];
+
+    function showView(id) {
+      views.forEach((v) => $(v).classList.toggle("hidden", v !== id));
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function getVariant(id) {
+      return VARIANTS.find((v) => v.id === id);
+    }
+
+    function qKey(vId, n) {
+      return `${vId}-${n}`;
+    }
+
+    function addToNotebook(vId, n) {
+      if (!state.notebook.some((item) => item.vId === vId && item.n === n)) {
+        state.notebook.push({ vId, n });
+      }
+    }
+
+    function removeFromNotebook(vId, n) {
+      state.notebook = state.notebook.filter((item) => !(item.vId === vId && item.n === n));
+    }
+
+    function fmtTime(sec) {
+      const m = String(Math.floor(sec / 60)).padStart(2, "0");
+      const s = String(sec % 60).padStart(2, "0");
+      return `${m}:${s}`;
+    }
+
+    function renderHome() {
+      $("notebookCountBadge").textContent = String(state.notebook.length);
+      const grid = $("homeVariantsGrid");
+      grid.innerHTML = "";
+
+      for (let n = 1; n <= 35; n++) {
+        const v = getVariant(n);
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "v-tile";
+
+        if (!v) {
+          btn.classList.add("locked");
+          btn.disabled = true;
+          btn.textContent = String(n);
+        } else {
+          const knownCount = v.questions.filter((q) => state.memorized[qKey(n, q.n)] === "known").length;
+          const touchedCount = v.questions.filter((q) => state.memorized[qKey(n, q.n)]).length;
+          const bestScore = state.best[n];
+
+          if (knownCount === v.questions.length || bestScore === v.questions.length) {
+            btn.classList.add("done");
+          } else if (touchedCount > 0 || bestScore != null) {
+            btn.classList.add("progress");
+          }
+
+          const sub = bestScore != null ? `${bestScore}/20` : (touchedCount > 0 ? `${knownCount}/20` : "жаңа");
+          btn.innerHTML = `${n}<small>${sub}</small>`;
+          btn.addEventListener("click", () => openVariant(n));
         }
-      ]
+        grid.appendChild(btn);
+      }
     }
-];
-  let currentVariantIdx = 0, currentQuestionIdx = 0, answers = {}, submitted = false;
-let wrongList = null;           // null = толық тест, массив = қателермен жұмыс
-const LIMIT = 20 * 60;          // уақыт (секунд), қаласаңыз өзгертіңіз
-    let paused = false;
-const startView = document.getElementById("startView");
-let seconds = LIMIT, timerId = null;
-let best = {};
-try { best = JSON.parse(localStorage.getItem("kt_best") || "{}"); } catch (e) {}
 
-const $ = (id) => document.getElementById(id);
-const quizView = $("quizView"), resultView = $("resultView");
-const qCounter = $("qCounter"), answeredCounter = $("answeredCounter"), timerText = $("timerText");
-const contextBox = $("contextBox"), questionText = $("questionText"), optionsList = $("optionsList");
-const navGrid = $("navGrid"), modeBadge = $("modeBadge");
-const variantPanel = $("variantPanel"), variantGrid = $("variantGrid");
+    function openVariant(vId) {
+      clearInterval(timerHandle);
+      activeVariantId = vId;
+      const v = getVariant(vId);
+      $("variantViewTitle").textContent = v.title;
 
-const currentVariant = () => VARIANTS[currentVariantIdx];
-const getQs = () => wrongList || currentVariant().questions;
-const fmt = (s) => String(Math.floor(s / 60)).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0");
+      const knownCount = v.questions.filter((q) => state.memorized[qKey(vId, q.n)] === "known").length;
+      $("variantMemorizedText").textContent = `${knownCount} / ${v.questions.length}`;
+      $("variantProgressBar").style.width = `${(knownCount / v.questions.length) * 100}%`;
 
-function paintTimer() {
-  timerText.textContent = "Қалған уақыт: " + fmt(seconds);
-  timerText.classList.toggle("timer-low", seconds <= 120);
-}
+      const statusGrid = $("variantStatusGrid");
+      statusGrid.innerHTML = "";
+      v.questions.forEach((q, idx) => {
+        const pill = document.createElement("button");
+        pill.type = "button";
+        pill.className = "status-pill";
+        pill.textContent = String(q.n);
+        const st = state.memorized[qKey(vId, q.n)];
+        if (st === "known") pill.classList.add("known");
+        if (st === "unknown") pill.classList.add("unknown");
+        pill.addEventListener("click", () => openStudy(idx));
+        statusGrid.appendChild(pill);
+      });
 
-function startTimer(resume) {
-  clearInterval(timerId);
-  if (wrongList) {
-    timerText.textContent = "Уақыт шектелмеген";
-    timerText.classList.remove("timer-low");
-    return;
-  }
-  if (!resume) seconds = LIMIT;
-  paintTimer();
-  timerId = setInterval(() => {
-    if (submitted) return;
-    seconds--;
-    paintTimer();
-    if (seconds <= 0) finishTest(true);
-  }, 1000);
-}
-
-function renderVariantGrid() {
-  variantGrid.innerHTML = "";
-  for (let n = 1; n <= 35; n++) {
-    const idx = VARIANTS.findIndex((v) => v.id === n);
-    const b = document.createElement("button");
-    b.type = "button";
-    b.className = "variant-btn";
-    b.innerHTML = n + (best[n] != null ? `<small>${best[n]}/20</small>` : "");
-    if (idx < 0) b.disabled = true;
-    if (best[n] != null) b.classList.add("done");
-    if (idx === currentVariantIdx) b.classList.add("active");
-    b.addEventListener("click", () => {
-      currentVariantIdx = idx;
-      variantPanel.classList.add("hidden");
-      resetTest();
-    });
-    variantGrid.appendChild(b);
-  }
-}
-
-function renderQuestion() {
-  const qs = getQs();
-  const q = qs[currentQuestionIdx];
-  qCounter.textContent = `${currentVariant().id}-нұсқа · Сұрақ ${currentQuestionIdx + 1} / ${qs.length}`;
-  answeredCounter.textContent = `Белгіленді: ${Object.keys(answers).length} / ${qs.length}`;
-
-  if (q.context) { contextBox.textContent = q.context; contextBox.classList.remove("hidden"); }
-  else contextBox.classList.add("hidden");
-
-  questionText.textContent = `${q.n}. ${q.q}`;
-  optionsList.innerHTML = "";
-  ["A", "B", "C", "D"].forEach((key) => {
-    if (!q.options[key]) return;
-    const btn = document.createElement("button");
-    btn.type = "button";
-    btn.className = "option";
-    if (answers[q.n] === key) btn.classList.add("selected");
-    btn.innerHTML = `<span class="opt-key">${key}</span><span>${q.options[key]}</span>`;
-    btn.addEventListener("click", () => {
-      if (submitted) return;
-      answers[q.n] = key;
-      renderQuestion();
-      renderNav();
-    });
-    optionsList.appendChild(btn);
-  });
-  $("prevBtn").disabled = currentQuestionIdx === 0;
-  $("nextBtn").disabled = currentQuestionIdx === qs.length - 1;
-}
-
-function renderNav() {
-  navGrid.innerHTML = "";
-  getQs().forEach((q, idx) => {
-    const btn = document.createElement("button");
-    btn.type = "button";
-    btn.className = "nav-btn";
-    btn.textContent = q.n;
-    if (submitted) btn.classList.add(answers[q.n] === q.ans ? "ok" : "bad");
-    else {
-      if (answers[q.n]) btn.classList.add("answered");
-      if (idx === currentQuestionIdx) btn.classList.add("current");
+      showView("variantView");
     }
-    btn.addEventListener("click", () => {
-      currentQuestionIdx = idx;
-      if (submitted) { quizView.classList.remove("hidden"); resultView.classList.add("hidden"); }
-      renderQuestion();
-      renderNav();
-    });
-    navGrid.appendChild(btn);
-  });
-}
 
-function scoreMessage(score, total) {
-  const p = score / total;
-  if (p >= 0.9) return "Тамаша нәтиже!";
-  if (p >= 0.6) return "Жақсы, тағы біраз жаттығу керек.";
-  return "Тақырыптарды қайталап, қайта тапсырып көр.";
-}
-
-function finishTest(auto) {
-    if (!startView.classList.contains("hidden")) return;
-  const qs = getQs(), total = qs.length;
-  const answeredCount = Object.keys(answers).length;
-  if (auto !== true && answeredCount < total) {
-    const ok = confirm(`Әлі ${total - answeredCount} сұрақ белгіленбеген. Тестті аяқтап, нәтижені көресің бе?`);
-    if (!ok) return;
-  }
-  submitted = true;
-  clearInterval(timerId);
-  modeBadge.textContent = "Талдау режимі";
-
-  let score = 0;
-  const reviewList = $("reviewList");
-  reviewList.innerHTML = "";
-  qs.forEach((q) => {
-    const userAns = answers[q.n] || "Белгіленбеген";
-    const isCorrect = answers[q.n] === q.ans;
-    if (isCorrect) score++;
-    const div = document.createElement("div");
-    div.className = `review-item ${isCorrect ? "ok" : "bad"}`;
-    div.innerHTML = `
-      <div style="display:flex; justify-content:space-between; gap:8px; align-items:center;">
-        <strong>${q.n}-сұрақ</strong>
-        <span class="badge ${isCorrect ? "ok" : "bad"}">${isCorrect ? "Дұрыс (+1)" : "Қате (0)"}</span>
-      </div>
-      <p style="margin:8px 0;">${q.q.replace(/\n/g, "<br>")}</p>
-      <div class="muted">Сенің жауабың: <strong>${userAns}</strong>${q.options[userAns] ? ` — ${q.options[userAns]}` : ""}</div>
-      <div style="color:#065f46; font-size:13.5px; margin-top:4px;">Дұрыс жауап: <strong>${q.ans}</strong> — ${q.options[q.ans]}</div>`;
-    reviewList.appendChild(div);
-  });
-
-  if (!wrongList) {
-    const id = currentVariant().id;
-    if (best[id] == null || score > best[id]) {
-      best[id] = score;
-      try { localStorage.setItem("kt_best", JSON.stringify(best)); } catch (e) {}
+    /* ТЕСТ */
+    function startTest() {
+      const v = getVariant(activeVariantId);
+      testAnswers = {};
+      testIndex = 0;
+      testSubmitted = false;
+      testPaused = false;
+      remainingSec = TEST_LIMIT_SEC;
+      $("pauseTestBtn").textContent = "Үзіліс";
+      renderTestQuestion();
+      runTimer();
+      showView("testView");
     }
-  }
 
-  const wrongCount = total - score;
-  $("resultVariantLabel").textContent = currentVariant().title + (wrongList ? " · қателермен жұмыс" : "");
-  $("scoreText").textContent = `${score} / ${total}`;
-  $("percentText").textContent = `${Math.round((score / total) * 100)}% · ${scoreMessage(score, total)}`;
-  const rb = $("retryWrongBtn");
-  rb.textContent = `Қателермен жұмыс (${wrongCount})`;
-  rb.classList.toggle("hidden", wrongCount === 0);
+    function runTimer() {
+      clearInterval(timerHandle);
+      paintTimer();
+      timerHandle = setInterval(() => {
+        if (testSubmitted || testPaused) return;
+        remainingSec--;
+        paintTimer();
+        if (remainingSec <= 0) finishTest(true);
+      }, 1000);
+    }
 
-  quizView.classList.add("hidden");
-  resultView.classList.remove("hidden");
-  renderNav();
-  scrollTo(0, 0);
-}
+    function paintTimer() {
+      const el = $("testTimerPill");
+      el.textContent = fmtTime(remainingSec);
+      el.classList.toggle("low", remainingSec <= 120);
+    }
 
-function begin() {
-  answers = {};
-  submitted = false;
-  paused = false;
-  currentQuestionIdx = 0;
-  clearInterval(timerId);
-  seconds = LIMIT;
-  modeBadge.textContent = wrongList ? "Қателермен жұмыс" : "Емтихан режимі";
-  resultView.classList.add("hidden");
-  quizView.classList.add("hidden");
-  startView.classList.remove("hidden");
-  $("startVariantLabel").textContent = currentVariant().title + (wrongList ? " · қателермен жұмыс" : "");
-  $("startInfo").textContent = getQs().length + " сұрақ · " + (wrongList ? "уақыт шектелмеген" : "20 минут");
-  $("startBtn").textContent = "Тестті бастау";
-  if (wrongList) timerText.textContent = "Уақыт шектелмеген";
-  else paintTimer();
-  renderQuestion();
-  renderNav();
-}
+    function renderTestStrip() {
+      const v = getVariant(activeVariantId);
+      const strip = $("testStripMap");
+      strip.innerHTML = "";
+      v.questions.forEach((q, idx) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "strip-btn";
+        b.textContent = String(q.n);
+        if (idx === testIndex) b.classList.add("current");
+        if (testSubmitted) {
+          const ok = q.alwaysCorrect || testAnswers[q.n] === q.ans;
+          b.classList.add(ok ? "ok" : "bad");
+        } else if (testAnswers[q.n]) {
+          b.classList.add("answered");
+        }
+        b.addEventListener("click", () => {
+          testIndex = idx;
+          renderTestQuestion();
+        });
+        strip.appendChild(b);
+      });
+    }
 
-function resetTest() { wrongList = null; begin(); }
+    function renderTestQuestion() {
+      const v = getVariant(activeVariantId);
+      const q = v.questions[testIndex];
+      $("testTitleLabel").textContent = `${v.id}-нұсқа · тест · ${testIndex + 1} / ${v.questions.length}`;
+      renderTestStrip();
 
-$("prevBtn").addEventListener("click", () => { if (currentQuestionIdx > 0) { currentQuestionIdx--; renderQuestion(); renderNav(); } });
-$("nextBtn").addEventListener("click", () => { if (currentQuestionIdx < getQs().length - 1) { currentQuestionIdx++; renderQuestion(); renderNav(); } });
-$("finishBtn").addEventListener("click", finishTest);
-$("finishTopBtn").addEventListener("click", finishTest);
-$("resetBtn").addEventListener("click", resetTest);
-$("backToTestBtn").addEventListener("click", resetTest);
-$("jumpFirstWrongBtn").addEventListener("click", () => $("reviewList").scrollIntoView({ behavior: "smooth" }));
-$("retryWrongBtn").addEventListener("click", () => {
-  const w = getQs().filter((q) => answers[q.n] !== q.ans);
-  if (!w.length) return;
-  wrongList = w;
-  begin();
-});
-$("variantsBtn").addEventListener("click", () => {
-  renderVariantGrid();
-  variantPanel.classList.toggle("hidden");
-});
-$("startBtn").addEventListener("click", () => {
-  startView.classList.add("hidden");
-  quizView.classList.remove("hidden");
-  startTimer(paused);
-  paused = false;
-});
+      if (q.context) {
+        $("testContextBox").textContent = q.context;
+        $("testContextBox").classList.remove("hidden");
+      } else {
+        $("testContextBox").classList.add("hidden");
+      }
 
-$("pauseBtn").addEventListener("click", () => {
-  if (submitted) return;
-  clearInterval(timerId);
-  paused = true;
-  quizView.classList.add("hidden");
-  startView.classList.remove("hidden");
-  $("startVariantLabel").textContent = "Үзіліс";
-  $("startInfo").textContent = wrongList ? "" : "Қалған уақыт: " + fmt(seconds);
-  $("startBtn").textContent = "Жалғастыру";
-});
-    
-resetTest();
+      $("testQuestionText").textContent = `${q.n}. ${q.q}`;
+      const list = $("testOptionsList");
+      list.innerHTML = "";
+
+      ["A", "B", "C", "D"].forEach((key) => {
+        if (!q.options[key]) return;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "opt-btn";
+        if (testAnswers[q.n] === key) btn.classList.add("selected");
+        btn.innerHTML = `<span class="opt-key">${key}</span><span>${q.options[key]}</span>`;
+        btn.addEventListener("click", () => {
+          if (testSubmitted) return;
+          testAnswers[q.n] = key;
+          renderTestQuestion();
+        });
+        list.appendChild(btn);
+      });
+
+      $("prevTestBtn").disabled = testIndex === 0;
+      $("nextTestBtn").disabled = testIndex === v.questions.length - 1;
+    }
+
+    function finishTest(auto = false) {
+      const v = getVariant(activeVariantId);
+      const total = v.questions.length;
+      const answered = Object.keys(testAnswers).length;
+      if (!auto && answered < total) {
+        const ok = confirm(`Әлі ${total - answered} сұрақ белгіленбеген. Тестті аяқтайсың ба?`);
+        if (!ok) return;
+      }
+
+      testSubmitted = true;
+      clearInterval(timerHandle);
+
+      let score = 0;
+      const review = $("resultReviewList");
+      review.innerHTML = "";
+
+      v.questions.forEach((q) => {
+        const isCorrect = q.alwaysCorrect || testAnswers[q.n] === q.ans;
+        if (isCorrect) {
+          score++;
+          removeFromNotebook(v.id, q.n);
+        } else {
+          addToNotebook(v.id, q.n);
+        }
+
+        const chosen = testAnswers[q.n] || "Белгіленбеген";
+        const div = document.createElement("div");
+        div.className = `review-item ${isCorrect ? "ok" : "bad"}`;
+        div.innerHTML = `
+          <div style="display:flex;justify-content:space-between;font-weight:800;">
+            <span>${q.n}-сұрақ</span>
+            <span style="color:${isCorrect ? "#065f46" : "#991b1b"};">${isCorrect ? "Дұрыс (+1)" : "Қате (0)"}</span>
+          </div>
+          <p style="margin:6px 0;white-space:pre-line;">${q.q}</p>
+          <div style="font-size:13.5px;color:#475569;">Таңдалған: <strong>${chosen}</strong>${q.options[chosen] ? ` — ${q.options[chosen]}` : ""}</div>
+          <div style="font-size:13.5px;color:#065f46;margin-top:3px;">Дұрыс жауап: <strong>${q.ans}</strong> — ${q.options[q.ans]}</div>
+        `;
+        review.appendChild(div);
+      });
+
+      if (state.best[v.id] == null || score > state.best[v.id]) state.best[v.id] = score;
+      saveState();
+
+      $("resultTitleLabel").textContent = `${v.title} · нәтиже`;
+      $("resultScoreBig").textContent = `${score} / ${total}`;
+      $("resultSummarySub").textContent = `${Math.round((score / total) * 100)}% · Қателер дәптері жаңартылды.`;
+      showView("resultView");
+    }
+
+    /* ЖАТТАУ */
+    function openStudy(startIdx = 0) {
+      clearInterval(timerHandle);
+      studyIndex = startIdx;
+      renderStudy();
+      showView("studyView");
+    }
+
+    function renderStudy() {
+      const v = getVariant(activeVariantId);
+      const q = v.questions[studyIndex];
+      $("studyTitleLabel").textContent = `${v.id}-нұсқа · ${studyIndex + 1} / ${v.questions.length}`;
+      $("studyProgressBar").style.width = `${((studyIndex + 1) / v.questions.length) * 100}%`;
+
+      if (q.context) {
+        $("studyContextBox").textContent = q.context;
+        $("studyContextBox").classList.remove("hidden");
+      } else {
+        $("studyContextBox").classList.add("hidden");
+      }
+
+      $("studyQuestionText").textContent = `${q.n}. ${q.q}`;
+      $("studyAnswerText").textContent = `${q.ans}) ${q.options[q.ans]}`;
+    }
+
+    function markStudy(status) {
+      const v = getVariant(activeVariantId);
+      const q = v.questions[studyIndex];
+      state.memorized[qKey(v.id, q.n)] = status;
+      if (status === "unknown") addToNotebook(v.id, q.n);
+      else removeFromNotebook(v.id, q.n);
+      saveState();
+
+      if (studyIndex < v.questions.length - 1) {
+        studyIndex++;
+        renderStudy();
+      } else {
+        openVariant(v.id);
+      }
+    }
+
+    /* ҚАТЕЛЕР ДӘПТЕРІ */
+    function renderNotebook() {
+      const box = $("notebookItems");
+      box.innerHTML = "";
+      if (!state.notebook.length) {
+        box.innerHTML = `<p style="color:var(--muted);">Қазірше қателер дәптері бос.</p>`;
+        return;
+      }
+
+      state.notebook.forEach((item) => {
+        const v = getVariant(item.vId);
+        const q = v && v.questions.find((x) => x.n === item.n);
+        if (!q) return;
+
+        const div = document.createElement("div");
+        div.className = "review-item bad";
+        div.innerHTML = `
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+            <strong>${v.id}-нұсқа · ${q.n}-сұрақ</strong>
+            <button class="btn-back" type="button" data-remove="${v.id}-${q.n}">Жаттадым ✓</button>
+          </div>
+          <p style="margin:8px 0;white-space:pre-line;">${q.q}</p>
+          <div style="color:#065f46;font-size:14px;">Дұрыс жауап: <strong>${q.ans}) ${q.options[q.ans]}</strong></div>
+        `;
+        div.querySelector("[data-remove]").addEventListener("click", () => {
+          state.memorized[qKey(v.id, q.n)] = "known";
+          removeFromNotebook(v.id, q.n);
+          saveState();
+          renderNotebook();
+        });
+        box.appendChild(div);
+      });
+    }
+
+    /* ОҚИҒАЛАР */
+    $("openNotebookBtn").addEventListener("click", () => { renderNotebook(); showView("notebookView"); });
+    $("backToHomeFromNotebook").addEventListener("click", () => { renderHome(); showView("homeView"); });
+    $("backToHomeFromVariant").addEventListener("click", () => { renderHome(); showView("homeView"); });
+    $("goStudyBtn").addEventListener("click", () => openStudy(0));
+    $("goTestBtn").addEventListener("click", startTest);
+
+    $("backToVariantFromTest").addEventListener("click", () => openVariant(activeVariantId));
+    $("backToVariantFromStudy").addEventListener("click", () => openVariant(activeVariantId));
+    $("backToVariantFromResult").addEventListener("click", () => openVariant(activeVariantId));
+
+    $("prevTestBtn").addEventListener("click", () => { if (testIndex > 0) { testIndex--; renderTestQuestion(); } });
+    $("nextTestBtn").addEventListener("click", () => {
+      const len = getVariant(activeVariantId).questions.length;
+      if (testIndex < len - 1) { testIndex++; renderTestQuestion(); }
+    });
+    $("finishTestBtn").addEventListener("click", () => finishTest(false));
+    $("retryTestBtn").addEventListener("click", startTest);
+    $("studyMistakesBtn").addEventListener("click", () => { renderNotebook(); showView("notebookView"); });
+
+    $("pauseTestBtn").addEventListener("click", () => {
+      if (testSubmitted) return;
+      testPaused = !testPaused;
+      $("pauseTestBtn").textContent = testPaused ? "Жалғастыру" : "Үзіліс";
+    });
+
+    $("markUnknownBtn").addEventListener("click", () => markStudy("unknown"));
+    $("markKnownBtn").addEventListener("click", () => markStudy("known"));
+
+    renderHome();
   </script>
 </body>
 </html>
